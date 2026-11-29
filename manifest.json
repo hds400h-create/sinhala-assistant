@@ -1,9 +1,9 @@
 {
-  "name": "සහකරු — Sinhala AI Assistant",
-  "short_name": "සහකරු",
+  "name": "DIANA // ඩයනා 2050 Assistant",
+  "short_name": "DIANA",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#050507",
-  "theme_color": "#050507",
+  "background_color": "#03050a",
+  "theme_color": "#03050a",
   "orientation": "portrait"
 }

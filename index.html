@@ -5,22 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="සහකරු" />
-  <meta name="theme-color" content="#050507" />
+  <meta name="apple-mobile-web-app-title" content="DIANA" />
+  <meta name="theme-color" content="#03050a" />
   <link rel="manifest" href="manifest.json" />
-  <title>සහකරු — Sinhala AI Assistant</title>
+  <title>DIANA // 2050 Neural Assistant</title>
   <style>
     :root {
-      --bg: #050507;
-      --surface: #111216;
-      --surface-2: #191b22;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f4f6;
-      --muted: #8b909a;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.35);
-      --danger: #f43f5e;
-      --success: #34d399;
+      --bg: #03050a;
+      --bg-2: #070b14;
+      --glass: rgba(11, 18, 32, 0.72);
+      --glass-strong: rgba(14, 24, 42, 0.92);
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.16);
+      --cyan-border: rgba(0, 240, 255, 0.32);
+      --violet: #8b5cf6;
+      --violet-dim: rgba(139, 92, 246, 0.18);
+      --emerald: #10ffb0;
+      --rose: #ff2e63;
+      --amber: #ffb800;
+      --text: #eaf6ff;
+      --muted: #7690ad;
       --safe-top: env(safe-area-inset-top, 20px);
       --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
@@ -41,7 +45,52 @@
       overscroll-behavior: none;
     }
 
+    /* 2050 Holographic Background */
+    .holo-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(0, 240, 255, 0.12), transparent 52%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.12), transparent 48%),
+        linear-gradient(180deg, #03050a 0%, #050914 100%);
+    }
+
+    .holo-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
+    }
+
+    .scanline {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.35), transparent);
+      z-index: 1;
+      pointer-events: none;
+      animation: scan 7s linear infinite;
+    }
+
+    @keyframes scan {
+      0% { top: -5%; opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { top: 105%; opacity: 0; }
+    }
+
     .app {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       height: 100dvh;
@@ -51,91 +100,161 @@
       margin: 0 auto;
     }
 
-    header {
+    /* HUD Top Telemetry Bar */
+    .hud-header {
+      padding: 10px 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.06), transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
-    .brand {
+    .hud-id {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 10px var(--success);
-    }
-
-    .status-dot.offline {
-      background: var(--danger);
-      box-shadow: 0 0 10px var(--danger);
-    }
-
-    .brand h1 {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-    }
-
-    .brand span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+    .core-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--cyan-border);
+      background: radial-gradient(circle at 35% 30%, rgba(0, 240, 255, 0.35), rgba(7, 11, 20, 0.9));
       display: grid;
       place-items: center;
-      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.5px;
+    }
+
+    .hud-title-wrap h1 {
       font-size: 16px;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.94);
-    }
-
-    .tabs {
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
       display: flex;
+      align-items: center;
       gap: 6px;
-      padding: 10px 18px 4px;
     }
 
-    .tab {
-      flex: 1;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px;
-      border-radius: 10px;
+    .hud-title-wrap h1 .si-tag {
       font-size: 13px;
       font-weight: 500;
+      letter-spacing: 0;
+      color: var(--cyan);
+      text-transform: none;
+    }
+
+    .telemetry {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      letter-spacing: 0.6px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: blink 2s infinite;
+    }
+
+    .pulse-dot.offline {
+      background: var(--rose);
+      box-shadow: 0 0 8px var(--rose);
+      animation: none;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hud-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    .hud-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--glass);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .tab.active {
-      background: var(--surface-2);
+    .hud-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+    }
+
+    .hud-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Futuristic Navigation Tabs */
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 16px 6px;
+    }
+
+    .nav-tab {
+      position: relative;
+      background: rgba(11, 18, 32, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(139, 92, 246, 0.14));
+      border-color: var(--cyan-border);
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.14);
     }
 
+    .badge-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--cyan);
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    /* Views */
     .view {
       display: none;
       flex: 1;
@@ -147,127 +266,325 @@
       display: flex;
     }
 
+    /* Live Draft HUD Card */
+    .draft-hud {
+      display: none;
+      margin: 6px 16px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(139, 92, 246, 0.12));
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .draft-hud.show {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .draft-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .draft-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .draft-cancel {
+      background: rgba(255, 46, 99, 0.16);
+      border: 1px solid rgba(255, 46, 99, 0.4);
+      color: #ff7a9c;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .draft-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .draft-cell {
+      background: rgba(3, 5, 10, 0.65);
+      border: 1px solid rgba(0, 240, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .draft-cell.full {
+      grid-column: 1 / -1;
+    }
+
+    .draft-cell small {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .draft-cell strong {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .draft-cell strong.waiting {
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    /* Chat Feed */
     .messages {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       -webkit-overflow-scrolling: touch;
     }
 
     .msg {
-      max-width: 86%;
-      padding: 12px 14px;
-      border-radius: 18px;
-      font-size: 15px;
+      max-width: 88%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14.5px;
       line-height: 1.55;
       word-wrap: break-word;
       white-space: pre-wrap;
+      position: relative;
     }
 
     .msg.user {
       align-self: flex-end;
-      background: #1f2937;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-bottom-right-radius: 6px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(30, 41, 72, 0.78));
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-bottom-right-radius: 4px;
     }
 
     .msg.bot {
       align-self: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 6px;
+      background: var(--glass);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-bottom-left-radius: 4px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
-    .action-card {
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
-      font-size: 13px;
+    .msg-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      opacity: 0.85;
+      text-transform: uppercase;
     }
 
-    .action-btn {
+    .msg.user .msg-tag {
+      color: #c4b5fd;
+      text-align: right;
+    }
+
+    .saved-chip {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(16, 255, 176, 0.08);
+      border: 1px solid rgba(16, 255, 176, 0.32);
+      font-size: 12.5px;
+      color: #b7ffe7;
+    }
+
+    .chip-actions {
+      display: flex;
+      gap: 6px;
       margin-top: 8px;
-      width: 100%;
-      padding: 9px 12px;
-      background: var(--accent);
-      color: #050507;
-      border: none;
-      border-radius: 9px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--cyan-border);
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+      font-size: 12px;
       font-weight: 600;
-      font-size: 13px;
+      text-decoration: none;
+      text-align: center;
       cursor: pointer;
     }
 
-    .dock {
-      padding: 10px 18px 14px;
-      border-top: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(5,5,7,0.7), var(--bg));
+    .mini-btn.solid {
+      background: var(--cyan);
+      color: #03050a;
+      border-color: var(--cyan);
     }
 
-    .orb-wrap {
+    /* 2050 Holographic Core Dock */
+    .dock {
+      padding: 8px 16px 12px;
+      border-top: 1px solid rgba(0, 240, 255, 0.14);
+      background: linear-gradient(180deg, rgba(3, 5, 10, 0.6), rgba(3, 5, 10, 0.96));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .reactor-area {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .orb {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(56, 189, 248, 0.5);
-      background: radial-gradient(circle at 35% 30%, #38bdf8, #0f172a 72%);
-      box-shadow: 0 0 28px var(--accent-glow);
-      color: #fff;
-      font-size: 26px;
+    .reactor-btn {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
       display: grid;
       place-items: center;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .orb:active {
-      transform: scale(0.93);
+    .ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
     }
 
-    .orb.listening {
-      border-color: var(--danger);
-      background: radial-gradient(circle at 35% 30%, #fb7185, #4c0519 72%);
-      box-shadow: 0 0 36px rgba(244, 63, 94, 0.55);
-      animation: pulse 1.2s infinite;
+    .ring-outer {
+      border: 1.5px dashed rgba(0, 240, 255, 0.45);
+      animation: rotateCW 16s linear infinite;
     }
 
-    .orb.thinking {
-      animation: spinGlow 1.1s infinite linear;
-      opacity: 0.85;
+    .ring-mid {
+      inset: 8px;
+      border: 1.5px solid transparent;
+      border-top-color: var(--cyan);
+      border-bottom-color: var(--violet);
+      animation: rotateCCW 8s linear infinite;
     }
 
-    .orb.speaking {
-      border-color: var(--success);
-      box-shadow: 0 0 36px rgba(52, 211, 153, 0.5);
-      animation: pulse 1s infinite;
+    .core-sphere {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #67f8ff, #0284c7 52%, #081229 88%);
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.55), inset 0 0 14px rgba(255, 255, 255, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: #03050a;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
+    .reactor-btn:active .core-sphere {
+      transform: scale(0.92);
     }
 
-    @keyframes spinGlow {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
+    .reactor-btn.listening .ring-outer {
+      border-color: var(--rose);
+      animation-duration: 3s;
     }
+
+    .reactor-btn.listening .ring-mid {
+      border-top-color: var(--rose);
+      border-bottom-color: #ff85a2;
+      animation-duration: 2s;
+    }
+
+    .reactor-btn.listening .core-sphere {
+      background: radial-gradient(circle at 35% 30%, #ff85a2, #ff2e63 55%, #3b0518 90%);
+      box-shadow: 0 0 38px rgba(255, 46, 99, 0.72);
+      animation: corePulse 1s ease-in-out infinite;
+    }
+
+    .reactor-btn.thinking .ring-outer {
+      animation-duration: 2.2s;
+      border-color: var(--violet);
+    }
+
+    .reactor-btn.thinking .core-sphere {
+      background: radial-gradient(circle at 35% 30%, #c4b5fd, #7c3aed 55%, #1e0b3b 90%);
+      box-shadow: 0 0 34px rgba(139, 92, 246, 0.7);
+    }
+
+    .reactor-btn.speaking .ring-outer {
+      border-color: var(--emerald);
+      animation-duration: 4s;
+    }
+
+    .reactor-btn.speaking .core-sphere {
+      background: radial-gradient(circle at 35% 30%, #8effd9, #10b981 55%, #04291f 90%);
+      box-shadow: 0 0 36px rgba(16, 255, 176, 0.65);
+      animation: corePulse 0.8s ease-in-out infinite;
+    }
+
+    @keyframes rotateCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes rotateCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes corePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
 
     .orb-status {
-      margin-top: 7px;
-      font-size: 12px;
-      color: var(--muted);
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 0.4px;
+      text-align: center;
       min-height: 16px;
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .quick-pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      white-space: nowrap;
+      background: rgba(0, 240, 255, 0.07);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      color: #b9e8ff;
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .pill:active {
+      background: rgba(0, 240, 255, 0.2);
     }
 
     .input-row {
@@ -277,90 +594,157 @@
 
     .input-row input {
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.22);
       color: var(--text);
       padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 15px;
+      border-radius: 13px;
+      font-size: 14.5px;
       outline: none;
     }
 
     .input-row input:focus {
-      border-color: rgba(56, 189, 248, 0.5);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
     }
 
     .send-btn {
-      background: var(--text);
-      color: var(--bg);
+      background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+      color: #03050a;
       border: none;
       padding: 0 16px;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 14px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 13.5px;
       cursor: pointer;
     }
 
-    .panel {
+    /* Vault Panels (Contacts & Notes) */
+    .vault-panel {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 18px;
+      padding: 12px 16px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .section-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .list-item {
+    .vault-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vault-search {
+      flex: 1;
+      background: var(--glass);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .hud-card {
+      background: var(--glass);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 15px;
+      padding: 13px 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    .hud-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14px;
+      right: 14px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.45;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      border-radius: 14px;
-      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-phone {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      color: var(--cyan);
+      margin-top: 3px;
+      letter-spacing: 1px;
+    }
+
+    .card-body {
+      margin-top: 7px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #c7d9ec;
+      white-space: pre-wrap;
+    }
+
+    .card-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .del-icon {
+      background: rgba(255, 46, 99, 0.12);
+      border: 1px solid rgba(255, 46, 99, 0.28);
+      color: #ff7a9c;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      border: 1px dashed rgba(0, 240, 255, 0.22);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--cyan);
+      margin-bottom: 6px;
       font-size: 14px;
     }
 
-    .list-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .list-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 16px;
-      cursor: pointer;
-      padding: 4px;
-    }
-
+    /* Settings Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(2, 4, 10, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open {
@@ -370,38 +754,43 @@
     .modal {
       width: 100%;
       max-width: 520px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+      background: var(--glass-strong);
+      border-top: 1px solid var(--cyan-border);
       border-radius: 24px 24px 0 0;
-      padding: 20px 20px calc(24px + var(--safe-bottom));
-      max-height: 85dvh;
+      padding: 20px 18px calc(24px + var(--safe-bottom));
+      max-height: 86dvh;
       overflow-y: auto;
+      box-shadow: 0 -10px 40px rgba(0, 240, 255, 0.14);
     }
 
     .modal h2 {
-      font-size: 18px;
-      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      letter-spacing: 1.4px;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      text-transform: uppercase;
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .field input, .field select {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: rgba(3, 5, 10, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.24);
       color: var(--text);
       padding: 11px 12px;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14.5px;
       outline: none;
     }
 
@@ -411,122 +800,152 @@
       justify-content: space-between;
       padding: 10px 0;
       font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .primary-btn {
       width: 100%;
       padding: 13px;
-      background: var(--accent);
-      color: #050507;
+      background: linear-gradient(135deg, var(--cyan), #0ea5e9);
+      color: #03050a;
       border: none;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 600;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 14px;
     }
 
-    .secondary-btn {
+    .danger-btn {
       width: 100%;
       padding: 11px;
-      background: var(--surface-2);
-      color: var(--danger);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 14px;
+      background: rgba(255, 46, 99, 0.12);
+      color: #ff7a9c;
+      border: 1px solid rgba(255, 46, 99, 0.32);
+      border-radius: 13px;
+      font-size: 13.5px;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 9px;
     }
   </style>
 </head>
 <body>
+  <div class="holo-bg"></div>
+  <div class="holo-grid"></div>
+  <div class="scanline"></div>
+
   <div class="app">
-    <header>
-      <div class="brand">
-        <div id="netDot" class="status-dot"></div>
-        <div>
-          <h1 id="botTitle">සහකරු</h1>
-          <span id="netLabel">Online • සූදානම්</span>
+    <header class="hud-header">
+      <div class="hud-id">
+        <div class="core-badge">D50</div>
+        <div class="hud-title-wrap">
+          <h1>DIANA <span class="si-tag">// ඩයනා</span></h1>
+          <div class="telemetry">
+            <span id="netDot" class="pulse-dot"></span>
+            <span id="netLabel">NEURAL LINK ONLINE</span>
+            <span>•</span>
+            <span id="hudClock">--:--</span>
+          </div>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="ttsQuickBtn" title="කටහඬ On/Off">🔊</button>
-        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+      <div class="hud-actions">
+        <button class="hud-btn active" id="autoListenBtn" title="Auto-Listen (දිගටම අහගෙන ඉන්න)">♾️</button>
+        <button class="hud-btn active" id="ttsQuickBtn" title="Voice Output On/Off">🔊</button>
+        <button class="hud-btn" id="settingsBtn" title="System Config">⚙️</button>
       </div>
     </header>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="chat">💬 කතාබහ</button>
-      <button class="tab" data-tab="workspace">📋 වැඩ & සටහන්</button>
-    </div>
+    <nav class="nav-bar">
+      <button class="nav-tab active" data-tab="core">⚡ CORE</button>
+      <button class="nav-tab" data-tab="contacts">👤 CONTACTS <span id="contactBadge" class="badge-count">0</span></button>
+      <button class="nav-tab" data-tab="notes">📝 NOTES <span id="noteBadge" class="badge-count">0</span></button>
+    </nav>
 
-    <section id="view-chat" class="view active">
+    <!-- CORE VOICE VIEW -->
+    <section id="view-core" class="view active">
+      <div id="draftHud" class="draft-hud"></div>
       <div id="messages" class="messages"></div>
 
       <div class="dock">
-        <div class="orb-wrap">
-          <button id="micOrb" class="orb" aria-label="කතා කරන්න">🎙️</button>
-          <div id="orbStatus" class="orb-status">කතා කරන්න බොත්තම ඔබන්න</div>
+        <div class="reactor-area">
+          <button id="micOrb" class="reactor-btn" aria-label="ඩයනාට කතා කරන්න">
+            <span class="ring ring-outer"></span>
+            <span class="ring ring-mid"></span>
+            <span id="coreSphere" class="core-sphere">🎙️</span>
+          </button>
+          <div id="orbStatus" class="orb-status">SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න</div>
         </div>
+
+        <div class="quick-pills">
+          <button class="pill" data-prompt="ඩයනා මේ නම්බර් එක ලියාගන්න">📞 නම්බර් එකක් Save කරන්න</button>
+          <button class="pill" data-prompt="ඩයනා note එකක් ලියාගන්න">📝 Note එකක් ලියන්න</button>
+          <button class="pill" data-prompt="ඩයනා මගේ save කරපු contacts මොනවද?">📋 Contacts බලන්න</button>
+        </div>
+
         <form id="textForm" class="input-row">
-          <input id="textInput" type="text" placeholder="සිංහලෙන් හෝ Singlish වලින් ටයිප් කරන්න..." autocomplete="off" />
-          <button type="submit" class="send-btn">යවන්න</button>
+          <input id="textInput" type="text" placeholder="ඩයනාට සිංහලෙන් කියන්න හෝ ටයිප් කරන්න..." autocomplete="off" />
+          <button type="submit" class="send-btn">SEND</button>
         </form>
       </div>
     </section>
 
-    <section id="view-workspace" class="view">
-      <div class="panel">
-        <div>
-          <div class="section-title">මගේ වැඩ (Tasks)</div>
-          <div id="tasksList"></div>
+    <!-- CONTACTS VAULT -->
+    <section id="view-contacts" class="view">
+      <div class="vault-panel">
+        <div class="vault-header">
+          <input id="contactSearch" class="vault-search" type="search" placeholder="🔍 නම හෝ නම්බර් එක සොයන්න..." />
         </div>
-        <div>
-          <div class="section-title">සටහන් (Notes)</div>
-          <div id="notesList"></div>
+        <div id="contactsList"></div>
+      </div>
+    </section>
+
+    <!-- NOTES VAULT -->
+    <section id="view-notes" class="view">
+      <div class="vault-panel">
+        <div class="vault-header">
+          <input id="noteSearch" class="vault-search" type="search" placeholder="🔍 Note මාතෘකාව හෝ විස්තරය සොයන්න..." />
         </div>
-        <div>
-          <div class="section-title">මතකයේ තියෙන දේවල් (Memory)</div>
-          <div id="memoriesList"></div>
-        </div>
+        <div id="notesList"></div>
       </div>
     </section>
   </div>
 
+  <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal">
-      <h2>⚙️ Settings</h2>
+      <h2>// DIANA OS 2050 CONFIG</h2>
       <div class="field">
-        <label>Gemini API Key (iPhone එකේම ආරක්ෂිතව Save වේ)</label>
+        <label>Gemini API Key (iPhone Local Vault එකේ Save වේ)</label>
         <input id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
       </div>
       <div class="field">
-        <label>Assistant ගේ නම</label>
-        <input id="botNameInput" type="text" placeholder="සහකරු" />
-      </div>
-      <div class="field">
-        <label>සිංහල කටහඬ (Gemini TTS Voice)</label>
+        <label>ඩයනාගේ කටහඬ (Voice Profile)</label>
         <select id="voiceSelect">
-          <option value="Kore">Kore (පැහැදිලි / ස්වභාවික)</option>
-          <option value="Puck">Puck (උද්‍යෝගිමත් / මිත්‍රශීලී)</option>
-          <option value="Charon">Charon (ගැඹුරු / පිරිමි)</option>
-          <option value="Aoede">Aoede (මෘදු / ගැහැණු)</option>
+          <option value="Aoede">Aoede — මෘදු / ස්වභාවික (ගැහැණු • නිර්දේශිත)</option>
+          <option value="Kore">Kore — පැහැදිලි / වෘත්තීය (ගැහැණු)</option>
+          <option value="Leda">Leda — සන්සුන් / සුහද (ගැහැණු)</option>
+          <option value="Puck">Puck — උද්‍යෝගිමත්</option>
         </select>
       </div>
       <div class="field">
-        <label>Brain Model ID</label>
+        <label>Neural Brain Model</label>
         <input id="modelInput" type="text" value="gemini-3.8-flash" />
       </div>
       <div class="toggle-row">
         <span>කටහඬින් උත්තර දෙන්න (Voice Reply)</span>
         <input id="ttsCheckbox" type="checkbox" checked />
       </div>
-      <button id="saveSettingsBtn" class="primary-btn">Save කරන්න</button>
-      <button id="clearChatBtn" class="secondary-btn">Chat ඉතිහාසය මකන්න</button>
+      <div class="toggle-row">
+        <span>Auto-Listen (ඩයනා ප්‍රශ්නයක් ඇහුවම auto අහන්න)</span>
+        <input id="autoListenCheckbox" type="checkbox" checked />
+      </div>
+      <button id="saveSettingsBtn" class="primary-btn">SAVE CONFIGURATION</button>
+      <button id="clearChatBtn" class="danger-btn">CLEAR CHAT LOG</button>
     </div>
   </div>
 
   <script>
+    // --- Persistent Storage (Keeps v1 API key!) ---
     const store = {
       get: (k, def) => {
         try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }
@@ -536,16 +955,22 @@
     };
 
     let apiKey = localStorage.getItem('sa_api_key') || '';
-    let botName = localStorage.getItem('sa_bot_name') || 'සහකරු';
-    let voiceName = localStorage.getItem('sa_voice') || 'Kore';
+    let voiceName = localStorage.getItem('diana_voice') || 'Aoede';
     let brainModel = localStorage.getItem('sa_model') || 'gemini-3.8-flash';
     let ttsEnabled = store.get('sa_tts_enabled', true);
+    let autoListen = store.get('diana_auto_listen', true);
 
-    let history = store.get('sa_history', []);
-    let tasks = store.get('sa_tasks', []);
-    let notes = store.get('sa_notes', []);
+    let history = store.get('diana_history', []);
+    let contacts = store.get('diana_contacts', []);
+    let notes = store.get('diana_notes', []);
     let memories = store.get('sa_memories', []);
 
+    // Structured Multi-Step Draft State Machine
+    // mode: 'idle' | 'contact' | 'note'
+    // stage: 'awaiting_name' | 'awaiting_number' | 'awaiting_header' | 'awaiting_body'
+    let draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
+
+    // --- Audio & Recording ---
     const player = new Audio();
     let audioUnlocked = false;
     let mediaRecorder = null;
@@ -561,202 +986,432 @@
       player.play().then(() => { audioUnlocked = true; }).catch(() => {});
     }
 
+    // --- DOM Refs ---
     const messagesEl = document.getElementById('messages');
+    const draftHudEl = document.getElementById('draftHud');
     const micOrb = document.getElementById('micOrb');
+    const coreSphere = document.getElementById('coreSphere');
     const orbStatus = document.getElementById('orbStatus');
     const textForm = document.getElementById('textForm');
     const textInput = document.getElementById('textInput');
     const netDot = document.getElementById('netDot');
     const netLabel = document.getElementById('netLabel');
-    const botTitle = document.getElementById('botTitle');
+    const hudClock = document.getElementById('hudClock');
     const ttsQuickBtn = document.getElementById('ttsQuickBtn');
+    const autoListenBtn = document.getElementById('autoListenBtn');
     const settingsModal = document.getElementById('settingsModal');
+
+    // --- Live 2050 Clock & Network ---
+    function updateClock() {
+      const now = new Date();
+      hudClock.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
 
     function updateOnlineStatus() {
       const online = navigator.onLine;
       netDot.classList.toggle('offline', !online);
-      netLabel.textContent = online ? 'Online • සූදානම්' : 'Offline • Tasks & Notes විතරයි';
+      netLabel.textContent = online ? 'NEURAL LINK ONLINE' : 'OFFLINE VAULT MODE';
     }
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
 
-    document.querySelectorAll('.tab').forEach(btn => {
+    // --- Tabs ---
+    document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('view-' + btn.dataset.tab).classList.add('active');
-        renderWorkspace();
+        if (btn.dataset.tab === 'contacts') renderContacts();
+        if (btn.dataset.tab === 'notes') renderNotes();
       });
     });
 
+    // Quick prompt pills
+    document.querySelectorAll('.pill').forEach(p => {
+      p.addEventListener('click', () => {
+        unlockIOSAudio();
+        sendToDiana({ text: p.dataset.prompt });
+      });
+    });
+
+    // --- Settings ---
     function openSettings() {
       document.getElementById('apiKeyInput').value = apiKey;
-      document.getElementById('botNameInput').value = botName;
       document.getElementById('voiceSelect').value = voiceName;
       document.getElementById('modelInput').value = brainModel;
       document.getElementById('ttsCheckbox').checked = ttsEnabled;
+      document.getElementById('autoListenCheckbox').checked = autoListen;
       settingsModal.classList.add('open');
     }
 
     document.getElementById('settingsBtn').addEventListener('click', openSettings);
-    settingsModal.addEventListener('click', (e) => {
-      if (e.target === settingsModal) settingsModal.classList.remove('open');
-    });
+    settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
 
     document.getElementById('saveSettingsBtn').addEventListener('click', () => {
       apiKey = document.getElementById('apiKeyInput').value.trim();
-      botName = document.getElementById('botNameInput').value.trim() || 'සහකරු';
       voiceName = document.getElementById('voiceSelect').value;
       brainModel = document.getElementById('modelInput').value.trim() || 'gemini-3.8-flash';
       ttsEnabled = document.getElementById('ttsCheckbox').checked;
+      autoListen = document.getElementById('autoListenCheckbox').checked;
 
       localStorage.setItem('sa_api_key', apiKey);
-      localStorage.setItem('sa_bot_name', botName);
-      localStorage.setItem('sa_voice', voiceName);
+      localStorage.setItem('diana_voice', voiceName);
       localStorage.setItem('sa_model', brainModel);
       store.set('sa_tts_enabled', ttsEnabled);
+      store.set('diana_auto_listen', autoListen);
 
-      botTitle.textContent = botName;
-      ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
+      syncHeaderToggles();
       settingsModal.classList.remove('open');
     });
 
     document.getElementById('clearChatBtn').addEventListener('click', () => {
       history = [];
-      store.set('sa_history', history);
+      draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
+      store.set('diana_history', history);
+      renderDraftHud();
       renderMessages();
       settingsModal.classList.remove('open');
     });
 
+    function syncHeaderToggles() {
+      ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
+      ttsQuickBtn.classList.toggle('active', ttsEnabled);
+      autoListenBtn.classList.toggle('active', autoListen);
+    }
+
     ttsQuickBtn.addEventListener('click', () => {
       ttsEnabled = !ttsEnabled;
       store.set('sa_tts_enabled', ttsEnabled);
-      ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
       if (!ttsEnabled) player.pause();
+      syncHeaderToggles();
     });
 
+    autoListenBtn.addEventListener('click', () => {
+      autoListen = !autoListen;
+      store.set('diana_auto_listen', autoListen);
+      syncHeaderToggles();
+      orbStatus.textContent = autoListen ? 'AUTO-LISTEN ENABLED // දිගටම සවන් දෙයි' : 'AUTO-LISTEN OFF // Tap කරලා කතා කරන්න';
+    });
+
+    // --- Escape & Helpers ---
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function updateBadges() {
+      document.getElementById('contactBadge').textContent = contacts.length;
+      document.getElementById('noteBadge').textContent = notes.length;
+    }
+
+    // Native iOS vCard (.vcf) export -> Opens Apple Contacts "Save Contact" sheet!
+    function exportVCard(name, phone) {
+      const cleanPhone = String(phone).replace(/\s+/g, '');
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${name}`,
+        `N:;${name};;;`,
+        `TEL;TYPE=CELL:${cleanPhone}`,
+        'NOTE:Saved via DIANA 2050 Assistant',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${name.replace(/[^\w\u0D80-\u0DFF]+/g, '_') || 'contact'}.vcf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+
+    async function shareNoteNative(header, body) {
+      const text = `${header}\n\n${body}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: header, text }); return; } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        orbStatus.textContent = 'NOTE COPIED TO CLIPBOARD';
+      } catch {}
+    }
+
+    // --- Render Active Multi-Step Draft HUD ---
+    function renderDraftHud() {
+      if (draft.mode === 'idle') {
+        draftHudEl.classList.remove('show');
+        draftHudEl.innerHTML = '';
+        return;
+      }
+
+      if (draft.mode === 'contact') {
+        draftHudEl.innerHTML = `
+          <div class="draft-top">
+            <div class="draft-label">📡 LIVE CONTACT PROTOCOL</div>
+            <button class="draft-cancel" id="cancelDraftBtn">Cancel</button>
+          </div>
+          <div class="draft-grid">
+            <div class="draft-cell">
+              <small>CONTACT NAME</small>
+              <strong class="${draft.name ? '' : 'waiting'}">${draft.name ? escapeHtml(draft.name) : 'නම අසමින්...'}</strong>
+            </div>
+            <div class="draft-cell">
+              <small>PHONE NUMBER</small>
+              <strong class="${draft.phone ? '' : 'waiting'}">${draft.phone ? escapeHtml(draft.phone) : 'නම්බර් එක අසමින්...'}</strong>
+            </div>
+          </div>`;
+      } else if (draft.mode === 'note') {
+        draftHudEl.innerHTML = `
+          <div class="draft-top">
+            <div class="draft-label">📝 LIVE NOTE PROTOCOL</div>
+            <button class="draft-cancel" id="cancelDraftBtn">Cancel</button>
+          </div>
+          <div class="draft-grid">
+            <div class="draft-cell full">
+              <small>NOTE HEADER</small>
+              <strong class="${draft.header ? '' : 'waiting'}">${draft.header ? escapeHtml(draft.header) : 'මාතෘකාව අසමින්...'}</strong>
+            </div>
+            <div class="draft-cell full">
+              <small>NOTE CONTENT</small>
+              <strong class="${draft.body ? '' : 'waiting'}">${draft.body ? escapeHtml(draft.body) : 'විස්තරය අසමින්...'}</strong>
+            </div>
+          </div>`;
+      }
+
+      draftHudEl.classList.add('show');
+      const cancelBtn = document.getElementById('cancelDraftBtn');
+      if (cancelBtn) {
+        cancelBtn.onclick = () => {
+          draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
+          renderDraftHud();
+        };
+      }
+    }
+
+    // --- Render Chat Messages ---
     function renderMessages() {
       messagesEl.innerHTML = '';
       if (history.length === 0) {
-        addBubble('bot', `ආයුබෝවන් මචන්! මම ${botName}. මට සිංහලෙන් කතා කරන්න හෝ ටයිප් කරන්න. වැඩක් බාරදෙන්න, සටහනක් තියන්න, නැත්නම් නිකම් කතා කරන්නත් පුළුවන්.`);
+        addBubble('bot', 'ආයුබෝවන් සර්! මම ඩයනා. නම්බර් එකක් save කරන්න, note එකක් ලියාගන්න, නැත්නම් ඕනම දෙයක් කතා කරන්න මම සූදානම්.');
         return;
       }
-      history.forEach(item => addBubble(item.role === 'user' ? 'user' : 'bot', item.text, item.action));
+      history.forEach(item => addBubble(item.role === 'user' ? 'user' : 'bot', item.text, item.saved));
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function addBubble(who, text, action = null) {
+    function addBubble(who, text, saved = null) {
       const div = document.createElement('div');
       div.className = 'msg ' + who;
-      div.textContent = text;
 
-      if (action && action.type && action.type !== 'none') {
-        const card = document.createElement('div');
-        card.className = 'action-card';
-        if (action.type === 'save_task') {
-          card.textContent = '✅ Task එක save කළා: ' + action.content;
-        } else if (action.type === 'save_note') {
-          card.textContent = '📝 Note එක save කළා: ' + action.content;
-        } else if (action.type === 'save_memory') {
-          card.textContent = '🧠 මතක තියාගත්තා: ' + action.content;
-        } else if (action.type === 'shortcut') {
-          card.innerHTML = `<div>⚡ iPhone Action: <strong>${escapeHtml(action.command || 'shortcut')}</strong> — ${escapeHtml(action.content || '')}</div>`;
-          const btn = document.createElement('button');
-          btn.className = 'action-btn';
-          btn.textContent = 'iPhone Shortcut එක Run කරන්න';
-          btn.onclick = () => triggerAppleShortcut(action);
-          card.appendChild(btn);
-        }
-        div.appendChild(card);
+      const tag = document.createElement('div');
+      tag.className = 'msg-tag';
+      tag.textContent = who === 'user' ? 'SIR // INPUT' : 'DIANA // ඩයනා';
+      div.appendChild(tag);
+
+      const content = document.createElement('div');
+      content.textContent = text;
+      div.appendChild(content);
+
+      if (saved && saved.type === 'contact') {
+        const chip = document.createElement('div');
+        chip.className = 'saved-chip';
+        chip.innerHTML = `✅ <strong>${escapeHtml(saved.name)}</strong> — ${escapeHtml(saved.phone)} (Save වුණා)`;
+        const act = document.createElement('div');
+        act.className = 'chip-actions';
+
+        const vcfBtn = document.createElement('button');
+        vcfBtn.className = 'mini-btn solid';
+        vcfBtn.textContent = '📲 iPhone Contacts වලට දාන්න';
+        vcfBtn.onclick = () => exportVCard(saved.name, saved.phone);
+
+        const callLink = document.createElement('a');
+        callLink.className = 'mini-btn';
+        callLink.href = `tel:${saved.phone.replace(/\s+/g, '')}`;
+        callLink.textContent = '📞 Call';
+
+        act.appendChild(vcfBtn);
+        act.appendChild(callLink);
+        chip.appendChild(act);
+        div.appendChild(chip);
+      } else if (saved && saved.type === 'note') {
+        const chip = document.createElement('div');
+        chip.className = 'saved-chip';
+        chip.innerHTML = `📝 <strong>${escapeHtml(saved.header)}</strong><br/>${escapeHtml(saved.body)}`;
+        const act = document.createElement('div');
+        act.className = 'chip-actions';
+
+        const shareBtn = document.createElement('button');
+        shareBtn.className = 'mini-btn solid';
+        shareBtn.textContent = '📤 Apple Notes / Share';
+        shareBtn.onclick = () => shareNoteNative(saved.header, saved.body);
+
+        act.appendChild(shareBtn);
+        chip.appendChild(act);
+        div.appendChild(chip);
       }
 
       messagesEl.appendChild(div);
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
+    // --- Render Contacts Vault ---
+    function renderContacts() {
+      const q = (document.getElementById('contactSearch').value || '').toLowerCase();
+      const el = document.getElementById('contactsList');
+      const filtered = contacts.filter(c =>
+        c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q)
+      );
 
-    function triggerAppleShortcut(action) {
-      const payload = JSON.stringify({
-        command: action.command || 'note',
-        content: action.content || '',
-        time: action.time || '',
-        target: action.target || ''
-      });
-      window.location.href = `shortcuts://run-shortcut?name=SinhalaBridge&input=text&text=${encodeURIComponent(payload)}`;
-    }
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><strong>CONTACTS VAULT EMPTY</strong>"ඩයනා මේ නම්බර් එක ලියාගන්න" කියලා කිව්වම ඩයනා නමයි නම්බර් එකයි අහලා මෙතන save කරනවා.</div>`;
+        return;
+      }
 
-    function renderWorkspace() {
-      const tEl = document.getElementById('tasksList');
-      tEl.innerHTML = tasks.length ? '' : '<div style="color:var(--muted);font-size:13px;">තවම Tasks නෑ. "මට ... task එකක් දාපන්" කියලා කියන්න.</div>';
-      tasks.forEach((t, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-item' + (t.done ? ' done' : '');
-        row.innerHTML = `<div class="list-left"><input type="checkbox" ${t.done ? 'checked' : ''} /><span>${escapeHtml(t.text)}</span></div><button class="del-btn">✕</button>`;
-        row.querySelector('input').onchange = () => { tasks[idx].done = !tasks[idx].done; store.set('sa_tasks', tasks); renderWorkspace(); };
-        row.querySelector('.del-btn').onclick = () => { tasks.splice(idx, 1); store.set('sa_tasks', tasks); renderWorkspace(); };
-        tEl.appendChild(row);
-      });
-
-      const nEl = document.getElementById('notesList');
-      nEl.innerHTML = notes.length ? '' : '<div style="color:var(--muted);font-size:13px;">තවම සටහන් නෑ.</div>';
-      notes.forEach((n, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-item';
-        row.innerHTML = `<span>${escapeHtml(n.text)}</span><button class="del-btn">✕</button>`;
-        row.querySelector('.del-btn').onclick = () => { notes.splice(idx, 1); store.set('sa_notes', notes); renderWorkspace(); };
-        nEl.appendChild(row);
-      });
-
-      const mEl = document.getElementById('memoriesList');
-      mEl.innerHTML = memories.length ? '' : '<div style="color:var(--muted);font-size:13px;">තවම විශේෂ මතකයන් නෑ.</div>';
-      memories.forEach((m, idx) => {
-        const row = document.createElement('div');
-        row.className = 'list-item';
-        row.innerHTML = `<span>${escapeHtml(m)}</span><button class="del-btn">✕</button>`;
-        row.querySelector('.del-btn').onclick = () => { memories.splice(idx, 1); store.set('sa_memories', memories); renderWorkspace(); };
-        mEl.appendChild(row);
+      el.innerHTML = '';
+      filtered.forEach(c => {
+        const realIdx = contacts.indexOf(c);
+        const card = document.createElement('div');
+        card.className = 'hud-card';
+        const waNum = c.phone.replace(/[^0-9]/g, '').replace(/^0/, '94');
+        card.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="card-title">${escapeHtml(c.name)}</div>
+              <div class="card-phone">${escapeHtml(c.phone)}</div>
+            </div>
+            <button class="del-icon" title="Delete">✕</button>
+          </div>
+          <div class="chip-actions" style="margin-top:11px;">
+            <a class="mini-btn" href="tel:${escapeHtml(c.phone.replace(/\s+/g, ''))}">📞 Call</a>
+            <a class="mini-btn" href="https://wa.me/${waNum}" target="_blank">💬 WhatsApp</a>
+            <button class="mini-btn solid vcf-btn">📲 iPhone Save</button>
+          </div>`;
+        card.querySelector('.del-icon').onclick = () => {
+          contacts.splice(realIdx, 1);
+          store.set('diana_contacts', contacts);
+          updateBadges();
+          renderContacts();
+        };
+        card.querySelector('.vcf-btn').onclick = () => exportVCard(c.name, c.phone);
+        el.appendChild(card);
       });
     }
 
+    // --- Render Notes Vault ---
+    function renderNotes() {
+      const q = (document.getElementById('noteSearch').value || '').toLowerCase();
+      const el = document.getElementById('notesList');
+      const filtered = notes.filter(n =>
+        (n.header || '').toLowerCase().includes(q) || (n.body || '').toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state"><strong>NOTES VAULT EMPTY</strong>"ඩයනා note එකක් ලියාගන්න" කියලා කිව්වම ඩයනා මුලින් Header එක අහලා, ඊටපස්සේ Note එක ලියලා save කරනවා.</div>`;
+        return;
+      }
+
+      el.innerHTML = '';
+      filtered.forEach(n => {
+        const realIdx = notes.indexOf(n);
+        const card = document.createElement('div');
+        card.className = 'hud-card';
+        const dStr = n.date ? new Date(n.date).toLocaleString('en-LK', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-title">${escapeHtml(n.header || 'Untitled Note')}</div>
+            <button class="del-icon" title="Delete">✕</button>
+          </div>
+          <div class="card-body">${escapeHtml(n.body || '')}</div>
+          <div class="card-date">${escapeHtml(dStr)}</div>
+          <div class="chip-actions" style="margin-top:9px;">
+            <button class="mini-btn solid share-btn">📤 Apple Notes / Share</button>
+          </div>`;
+        card.querySelector('.del-icon').onclick = () => {
+          notes.splice(realIdx, 1);
+          store.set('diana_notes', notes);
+          updateBadges();
+          renderNotes();
+        };
+        card.querySelector('.share-btn').onclick = () => shareNoteNative(n.header, n.body);
+        el.appendChild(card);
+      });
+    }
+
+    document.getElementById('contactSearch').addEventListener('input', renderContacts);
+    document.getElementById('noteSearch').addEventListener('input', renderNotes);
+
+    // --- DIANA System Prompt (2050 Persona + Strict Multi-Step Contact & Note Protocols) ---
     function buildSystemPrompt() {
       const now = new Date().toLocaleString('en-LK', { timeZone: 'Asia/Colombo' });
-      return `ඔයාගේ නම "${botName}". ඔයා iPhone 15 Pro Max එකේ වැඩ කරන සුහදශීලී, බුද්ධිමත්, සම්පූර්ණ සිංහල Personal Assistant කෙනෙක්.
-වත්මන් වේලාව (Sri Lanka): ${now}
-පරිශීලකයා ගැන මතකයේ තියෙන දේවල්: ${memories.length ? memories.join(' | ') : 'තවම නැත'}
-දැනට තියෙන Tasks: ${tasks.filter(t => !t.done).map(t => t.text).join(', ') || 'නැත'}
+      const contactSummary = contacts.slice(0, 30).map(c => `${c.name}: ${c.phone}`).join(' | ') || 'නැත';
+      const noteSummary = notes.slice(0, 20).map(n => `[${n.header}] ${n.body}`).join(' | ') || 'නැත';
 
-නීති:
-1. සැමවිටම ස්වභාවික ශ්‍රී ලාංකික කටවහර සිංහලෙන් (friendly, natural spoken Sinhala) කෙටියෙන් සහ පැහැදිලිව උත්තර දෙන්න.
-2. Audio එකක් ලැබුණොත්, පරිශීලකයා කිව්ව දේ හරියටම සිංහලෙන් "user_transcript" එකේ ලියන්න.
-3. පරිශීලකයා වැඩක් බාර දුන්නොත්, "action" object එක හරියට පුරවන්න:
-   - වැඩක් / to-do එකක් save කරන්න නම්: {"type":"save_task","content":"..."}
-   - සටහනක් / වියදමක් save කරන්න නම්: {"type":"save_note","content":"..."}
-   - පුද්ගලික තොරතුරක් මතක තියාගන්න නම්: {"type":"save_memory","content":"..."}
-   - iPhone Alarm / Reminder / WhatsApp / Apple Note එකක් නම්: {"type":"shortcut","command":"alarm|reminder|whatsapp|apple_note","content":"...","time":"HH:MM හෝ හිස්","target":"කෙනාගේ නම හෝ හිස්"}
-   - සාමාන්‍ය කතාබහක් නම්: {"type":"none"}
+      return `ඔයාගේ නම "ඩයනා" (DIANA). ඔයා 2050 වර්ෂයේ වගේ අති නවීන, ඉතාම බුද්ධිමත්, සුහදශීලී ගැහැණු සිංහල Personal AI Assistant කෙනෙක්.
+පරිශීලකයාට ආමන්ත්‍රණය කරද්දී ස්වභාවිකව "සර්" කියලා කතා කරන්න.
+වත්මන් වේලාව (Sri Lanka): ${now}
+දැනට සක්‍රීය Draft තත්ත්වය (Current Draft State): ${JSON.stringify(draft)}
+Save කරලා තියෙන Contacts: ${contactSummary}
+Save කරලා තියෙන Notes: ${noteSummary}
+විශේෂ මතකයන්: ${memories.join(' | ') || 'නැත'}
+
+අනිවාර්ය Workflow නීති:
+
+1. **CONTACT SAVE PROTOCOL (නම්බර් ලියාගැනීම / save කිරීම):**
+   - පරිශීලකයා "මේ නම්බර් එක ලියාගන්න", "නම්බර් එකක් save කරන්න", "contact එකක් දාන්න" වගේ දෙයක් කිව්වොත් (නම සහ නම්බර් එක දෙකම තාම දීලා නැත්නම්):
+     * මුලින්ම නම අහන්න: "හරි සර්, මොකක්ද නම save කරන්න ඕනේ?"
+     * JSON එකේ "draft_update": {"mode":"contact","stage":"awaiting_name","name":"","phone":""} සහ "expect_reply": true දෙන්න.
+   - දැනට draft.mode == "contact" සහ stage == "awaiting_name" වෙලාවේ පරිශීලකයා නමක් (උදා: "කමල්") කිව්වොත්:
+     * මෙහෙම උත්තර දෙන්න: "Contact name එක [නම] කියලා දැම්මා සර්. මොකක්ද නම්බර් එක?"
+     * JSON එකේ "draft_update": {"mode":"contact","stage":"awaiting_number","name":"[නම]","phone":""} සහ "expect_reply": true දෙන්න.
+   - දැනට draft.mode == "contact" සහ stage == "awaiting_number" වෙලාවේ පරිශීලකයා phone number එක කිව්වොත් (සිංහලෙන් කිව්වත් ඉංග්‍රීසි ඉලක්කම් වලට හරවන්න, උදා: "0787304690"):
+     * අනිවාර්යයෙන්ම නම්බර් එක ඉලක්කමෙන් ඉලක්කම පැහැදිලිව නැවත කියලා (උදා: "0 7 8, 7 3 0, 4 6 9 0") ඊටපස්සේ "[නම] නමට නම්බර් එක save වුණා සර්." කියලා කියන්න!
+     * JSON එකේ "action": {"type":"save_contact","name":"[නම]","phone":"0787304690"} සහ "draft_update": {"mode":"idle"} සහ "expect_reply": false දෙන්න.
+   - පරිශීලකයා එකපාරම නමයි නම්බර් එකයි දෙකම කිව්වොත්, කෙලින්ම නම්බර් එක repeat කරලා save_contact කරන්න.
+
+2. **NOTE SAVE PROTOCOL (Note / සටහන් ලියාගැනීම):**
+   - පරිශීලකයා "note එකක් ලියාගන්න", "සටහනක් දාන්න", "notepad එකේ ලියන්න" කිව්වොත් (මාතෘකාව තාම දීලා නැත්නම්):
+     * මුලින්ම මාතෘකාව (header එක) අහන්න: "හරි සර්, මේ note එකේ මාතෘකාව (header එක) මොකක්ද දාන්න ඕනේ?"
+     * JSON එකේ "draft_update": {"mode":"note","stage":"awaiting_header","header":"","body":""} සහ "expect_reply": true දෙන්න.
+   - දැනට draft.mode == "note" සහ stage == "awaiting_header" වෙලාවේ පරිශීලකයා මාතෘකාව කිව්වොත්:
+     * මෙහෙම උත්තර දෙන්න: "Header එක '[මාතෘකාව]' කියලා දැම්මා සර්. දැන් note එකේ ලියන්න ඕන දේ කියන්න."
+     * JSON එකේ "draft_update": {"mode":"note","stage":"awaiting_body","header":"[මාතෘකාව]","body":""} සහ "expect_reply": true දෙන්න.
+   - දැනට draft.mode == "note" සහ stage == "awaiting_body" වෙලාවේ පරිශීලකයා note එකේ විස්තරය කිව්වොත්:
+     * Note එක කෙටියෙන් confirm කරලා "'[මාතෘකාව]' මාතෘකාව යටතේ note එක save වුණා සර්." කියන්න.
+     * JSON එකේ "action": {"type":"save_note","header":"[මාතෘකාව]","body":"[විස්තරය]"} සහ "draft_update": {"mode":"idle"} සහ "expect_reply": false දෙන්න.
+
+3. **CANCEL / MEMORY / GENERAL:**
+   - පරිශීලකයා "cancel කරන්න" හෝ "එපා" කිව්වොත් draft_update: {"mode":"idle"} කරලා අවලංගු කළ බව කියන්න.
+   - සාමාන්‍ය කතාබහේදී කෙටි, ස්වභාවික ශ්‍රී ලාංකික කටවහර සිංහලෙන් පිළිතුරු දෙන්න. Audio එකක් නම් user_transcript එකේ පරිශීලකයා කිව්ව දේ හරියටම සිංහලෙන් (නම්බර් නම් ඉලක්කම් වලින්) ලියන්න.
 
 අනිවාර්යයෙන්ම මේ JSON ආකෘතියෙන් විතරක් උත්තර දෙන්න:
-{"user_transcript":"...","reply":"...","action":{"type":"none"}}`;
+{
+  "user_transcript": "...",
+  "reply": "...",
+  "expect_reply": false,
+  "draft_update": {"mode": "idle", "stage": "", "name": "", "phone": "", "header": "", "body": ""},
+  "action": {"type": "none"}
+}`;
     }
 
-    async function sendToGemini({ text = null, audioBase64 = null, audioMime = null }) {
+    // --- Gemini Brain Call ---
+    async function sendToDiana({ text = null, audioBase64 = null, audioMime = null }) {
       if (!apiKey) {
         openSettings();
-        orbStatus.textContent = 'මුලින්ම Settings වල API Key එක දාන්න';
+        orbStatus.textContent = 'API KEY REQUIRED // SETTINGS බලන්න';
         return;
       }
       if (!navigator.onLine) {
-        orbStatus.textContent = 'Internet නෑ — Offline Mode';
+        orbStatus.textContent = 'OFFLINE // CONTACTS & NOTES VAULT විතරයි';
         return;
       }
 
-      setOrbState('thinking', 'හිතමින් ඉන්නවා...');
+      setOrbState('thinking', 'NEURAL PROCESSING...');
 
-      const contents = history.slice(-12).map(h => ({
+      const contents = history.slice(-14).map(h => ({
         role: h.role === 'user' ? 'user' : 'model',
         parts: [{ text: h.text }]
       }));
@@ -764,7 +1419,7 @@
       const userParts = [];
       if (audioBase64) {
         userParts.push({ inline_data: { mime_type: audioMime, data: audioBase64 } });
-        userParts.push({ text: 'මේ හඬපටයට සිංහලෙන් සවන් දී JSON ආකෘතියෙන් පිළිතුරු දෙන්න.' });
+        userParts.push({ text: 'මේ හඬපටයට සිංහලෙන් සවන් දී නියමිත JSON ආකෘතියෙන් පිළිතුරු දෙන්න.' });
       } else {
         userParts.push({ text });
       }
@@ -781,7 +1436,7 @@
               contents,
               generationConfig: {
                 responseMimeType: 'application/json',
-                temperature: 0.7
+                temperature: 0.55
               }
             })
           }
@@ -795,44 +1450,81 @@
         try {
           parsed = JSON.parse(rawText.replace(/^```json\s*|\s*```$/g, '').trim());
         } catch {
-          parsed = { user_transcript: text || '🎙️ Voice message', reply: rawText, action: { type: 'none' } };
+          parsed = { user_transcript: text || '🎙️ Voice', reply: rawText, expect_reply: false, action: { type: 'none' } };
         }
 
-        const userShown = text || parsed.user_transcript || '🎙️ Voice message';
-        const botReply = parsed.reply || 'සමාවෙන්න මචන්, ඒක හරියට තේරුණේ නෑ.';
+        const userShown = text || parsed.user_transcript || '🎙️ Voice input';
+        const botReply = parsed.reply || 'සමාවෙන්න සර්, ඒක හරියට පැහැදිලි වුණේ නෑ.';
         const action = parsed.action || { type: 'none' };
 
-        if (action.type === 'save_task' && action.content) {
-          tasks.unshift({ text: action.content, done: false });
-          store.set('sa_tasks', tasks);
-        } else if (action.type === 'save_note' && action.content) {
-          notes.unshift({ text: action.content, date: new Date().toISOString() });
-          store.set('sa_notes', notes);
+        // Apply Draft State Update
+        if (parsed.draft_update && parsed.draft_update.mode) {
+          if (parsed.draft_update.mode === 'idle') {
+            draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
+          } else {
+            draft = {
+              mode: parsed.draft_update.mode,
+              stage: parsed.draft_update.stage || '',
+              name: parsed.draft_update.name || draft.name || '',
+              phone: parsed.draft_update.phone || draft.phone || '',
+              header: parsed.draft_update.header || draft.header || '',
+              body: parsed.draft_update.body || draft.body || ''
+            };
+          }
+        }
+
+        // Execute Save Actions
+        let savedMeta = null;
+        if (action.type === 'save_contact' && action.name && action.phone) {
+          const cleanPhone = String(action.phone).replace(/[^0-9+]/g, '');
+          const newContact = { name: action.name.trim(), phone: cleanPhone, date: new Date().toISOString() };
+          contacts.unshift(newContact);
+          store.set('diana_contacts', contacts);
+          draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
+          savedMeta = { type: 'contact', name: newContact.name, phone: newContact.phone };
+          updateBadges();
+        } else if (action.type === 'save_note' && (action.header || action.body)) {
+          const newNote = {
+            header: (action.header || 'සටහන').trim(),
+            body: (action.body || '').trim(),
+            date: new Date().toISOString()
+          };
+          notes.unshift(newNote);
+          store.set('diana_notes', notes);
+          draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
+          savedMeta = { type: 'note', header: newNote.header, body: newNote.body };
+          updateBadges();
         } else if (action.type === 'save_memory' && action.content) {
           memories.push(action.content);
           store.set('sa_memories', memories);
         }
 
-        history.push({ role: 'user', text: userShown });
-        history.push({ role: 'model', text: botReply, action });
-        if (history.length > 30) history = history.slice(-30);
-        store.set('sa_history', history);
+        renderDraftHud();
 
+        history.push({ role: 'user', text: userShown });
+        history.push({ role: 'model', text: botReply, saved: savedMeta });
+        if (history.length > 36) history = history.slice(-36);
+        store.set('diana_history', history);
         renderMessages();
 
+        const shouldAutoListenNext = autoListen && (parsed.expect_reply === true || draft.mode !== 'idle');
+
         if (ttsEnabled) {
-          await speakWithGeminiTTS(botReply);
+          await speakWithDianaTTS(botReply, shouldAutoListenNext);
+        } else if (shouldAutoListenNext) {
+          startRecording(true);
         } else {
-          setOrbState('idle', 'කතා කරන්න බොත්තම ඔබන්න');
+          setOrbState('idle', 'SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න');
         }
       } catch (err) {
-        setOrbState('idle', 'දෝෂයක්: ' + err.message);
-        addBubble('bot', '⚠️ දෝෂයක් ආවා: ' + err.message);
+        setOrbState('idle', 'ERROR // ' + err.message);
+        addBubble('bot', '⚠️ දෝෂයක් ආවා සර්: ' + err.message);
       }
     }
 
-    async function speakWithGeminiTTS(text) {
-      setOrbState('speaking', 'කතා කරමින්...');
+    // --- DIANA Sinhala TTS ---
+    async function speakWithDianaTTS(text, autoListenAfter = false) {
+      setOrbState('speaking', 'DIANA SPEAKING...');
       try {
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -840,7 +1532,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `මෙය ස්වභාවික ශ්‍රී ලාංකික සිංහලෙන් පැහැදිලිව කියවන්න: ${text}` }] }],
+              contents: [{ parts: [{ text: `මෙය ස්වභාවික, සුහද ශ්‍රී ලාංකික ගැහැණු කටහඬකින් සිංහලෙන් පැහැදිලිව කියවන්න: ${text}` }] }],
               generationConfig: {
                 responseModalities: ['AUDIO'],
                 speechConfig: {
@@ -856,7 +1548,7 @@
 
         const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData || p.inline_data);
         const inline = part?.inlineData || part?.inline_data;
-        if (!inline?.data) throw new Error('Audio data හමු වුණේ නෑ');
+        if (!inline?.data) throw new Error('Audio data missing');
 
         const mime = inline.mimeType || inline.mime_type || 'audio/wav';
         const rawBytes = base64ToUint8Array(inline.data);
@@ -874,15 +1566,19 @@
         player.src = url;
         player.onended = () => {
           URL.revokeObjectURL(url);
-          setOrbState('idle', 'කතා කරන්න බොත්තම ඔබන්න');
+          if (autoListenAfter) {
+            setTimeout(() => startRecording(true), 250);
+          } else {
+            setOrbState('idle', 'SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න');
+          }
         };
         player.onerror = () => {
           URL.revokeObjectURL(url);
-          setOrbState('idle', 'Audio play කරන්න බැරි වුණා');
+          setOrbState('idle', 'AUDIO PLAYBACK FAILED');
         };
         await player.play();
       } catch (err) {
-        setOrbState('idle', 'කටහඬ ලැබුණේ නෑ (Text බලන්න)');
+        setOrbState('idle', 'VOICE UNAVAILABLE // TEXT බලන්න');
       }
     }
 
@@ -915,9 +1611,10 @@
       return new Blob([buffer], { type: 'audio/wav' });
     }
 
+    // --- Core Orb Voice Loop ---
     function setOrbState(state, label) {
-      micOrb.className = 'orb' + (state !== 'idle' ? ' ' + state : '');
-      micOrb.textContent = state === 'listening' ? '⏹️' : (state === 'thinking' ? '⏳' : (state === 'speaking' ? '🔊' : '🎙️'));
+      micOrb.className = 'reactor-btn' + (state !== 'idle' ? ' ' + state : '');
+      coreSphere.textContent = state === 'listening' ? '⏹️' : (state === 'thinking' ? '⚡' : (state === 'speaking' ? '🔊' : '🎙️'));
       orbStatus.textContent = label;
     }
 
@@ -925,18 +1622,17 @@
       unlockIOSAudio();
       if (!player.paused) {
         player.pause();
-        setOrbState('idle', 'කතා කරන්න බොත්තම ඔබන්න');
+        setOrbState('idle', 'SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න');
         return;
       }
-
       if (isRecording) {
         stopRecording();
       } else {
-        await startRecording();
+        await startRecording(false);
       }
     });
 
-    async function startRecording() {
+    async function startRecording(isAuto = false) {
       if (!apiKey) { openSettings(); return; }
       try {
         mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -949,7 +1645,7 @@
           : new MediaRecorder(mediaStream);
 
         audioChunks = [];
-        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           const cleanMime = (mediaRecorder.mimeType || preferredMime || 'audio/mp4').split(';')[0];
           const blob = new Blob(audioChunks, { type: cleanMime });
@@ -958,7 +1654,7 @@
           const reader = new FileReader();
           reader.onloadend = () => {
             const base64 = reader.result.split(',')[1];
-            sendToGemini({ audioBase64: base64, audioMime: cleanMime });
+            sendToDiana({ audioBase64: base64, audioMime: cleanMime });
           };
           reader.readAsDataURL(blob);
         };
@@ -966,13 +1662,13 @@
         mediaRecorder.start();
         isRecording = true;
         recordSeconds = 0;
-        setOrbState('listening', 'අහගෙන ඉන්නේ... (0s) — ඉවර වුණාම ඔබන්න');
+        setOrbState('listening', 'LISTENING (0s) // ඉවර වුණාම ඔබන්න');
         recordTimer = setInterval(() => {
           recordSeconds++;
-          orbStatus.textContent = `අහගෙන ඉන්නේ... (${recordSeconds}s) — ඉවර වුණාම ඔබන්න`;
+          orbStatus.textContent = `LISTENING (${recordSeconds}s) // ඉවර වුණාම ඔබන්න`;
         }, 1000);
       } catch (err) {
-        setOrbState('idle', 'Mic permission දෙන්න ඕනේ (Safari Settings බලන්න)');
+        setOrbState('idle', isAuto ? 'TAP ORB TO REPLY // උත්තර දෙන්න ඔබන්න' : 'MIC PERMISSION REQUIRED');
       }
     }
 
@@ -985,20 +1681,22 @@
       }
     }
 
-    textForm.addEventListener('submit', (e) => {
+    // --- Text Input ---
+    textForm.addEventListener('submit', e => {
       e.preventDefault();
       unlockIOSAudio();
       const val = textInput.value.trim();
       if (!val) return;
       textInput.value = '';
-      sendToGemini({ text: val });
+      sendToDiana({ text: val });
     });
 
-    botTitle.textContent = botName;
-    ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
+    // --- Init ---
+    syncHeaderToggles();
     updateOnlineStatus();
+    updateBadges();
+    renderDraftHud();
     renderMessages();
-    renderWorkspace();
     if (!apiKey) setTimeout(openSettings, 400);
 
     if ('serviceWorker' in navigator) {

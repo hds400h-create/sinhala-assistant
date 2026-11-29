@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sinhala-assistant-v1';
+const CACHE_NAME = 'diana-os-2050-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
