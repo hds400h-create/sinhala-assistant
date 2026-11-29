@@ -1,0 +1,9 @@
+{
+  "name": "සහකරු — Sinhala AI Assistant",
+  "short_name": "සහකරු",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "orientation": "portrait"
+}

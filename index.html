@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="සහකරු" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
+  <title>සහකරු — Sinhala AI Assistant</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #111216;
+      --surface-2: #191b22;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #8b909a;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --danger: #f43f5e;
+      --success: #34d399;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Noto Sans Sinhala", sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .status-dot.offline {
+      background: var(--danger);
+      box-shadow: 0 0 10px var(--danger);
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px 4px;
+    }
+
+    .tab {
+      flex: 1;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 15px;
+      line-height: 1.55;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: #1f2937;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 6px;
+    }
+
+    .action-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .action-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--accent);
+      color: #050507;
+      border: none;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .dock {
+      padding: 10px 18px 14px;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(5,5,7,0.7), var(--bg));
+    }
+
+    .orb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: radial-gradient(circle at 35% 30%, #38bdf8, #0f172a 72%);
+      box-shadow: 0 0 28px var(--accent-glow);
+      color: #fff;
+      font-size: 26px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .orb:active {
+      transform: scale(0.93);
+    }
+
+    .orb.listening {
+      border-color: var(--danger);
+      background: radial-gradient(circle at 35% 30%, #fb7185, #4c0519 72%);
+      box-shadow: 0 0 36px rgba(244, 63, 94, 0.55);
+      animation: pulse 1.2s infinite;
+    }
+
+    .orb.thinking {
+      animation: spinGlow 1.1s infinite linear;
+      opacity: 0.85;
+    }
+
+    .orb.speaking {
+      border-color: var(--success);
+      box-shadow: 0 0 36px rgba(52, 211, 153, 0.5);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    @keyframes spinGlow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .orb-status {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-row input:focus {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .send-btn {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 0 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .list-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .list-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px calc(24px + var(--safe-bottom));
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      color: #050507;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--surface-2);
+      color: var(--danger);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div id="netDot" class="status-dot"></div>
+        <div>
+          <h1 id="botTitle">සහකරු</h1>
+          <span id="netLabel">Online • සූදානම්</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="ttsQuickBtn" title="කටහඬ On/Off">🔊</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="chat">💬 කතාබහ</button>
+      <button class="tab" data-tab="workspace">📋 වැඩ & සටහන්</button>
+    </div>
+
+    <section id="view-chat" class="view active">
+      <div id="messages" class="messages"></div>
+
+      <div class="dock">
+        <div class="orb-wrap">
+          <button id="micOrb" class="orb" aria-label="කතා කරන්න">🎙️</button>
+          <div id="orbStatus" class="orb-status">කතා කරන්න බොත්තම ඔබන්න</div>
+        </div>
+        <form id="textForm" class="input-row">
+          <input id="textInput" type="text" placeholder="සිංහලෙන් හෝ Singlish වලින් ටයිප් කරන්න..." autocomplete="off" />
+          <button type="submit" class="send-btn">යවන්න</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-workspace" class="view">
+      <div class="panel">
+        <div>
+          <div class="section-title">මගේ වැඩ (Tasks)</div>
+          <div id="tasksList"></div>
+        </div>
+        <div>
+          <div class="section-title">සටහන් (Notes)</div>
+          <div id="notesList"></div>
+        </div>
+        <div>
+          <div class="section-title">මතකයේ තියෙන දේවල් (Memory)</div>
+          <div id="memoriesList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>⚙️ Settings</h2>
+      <div class="field">
+        <label>Gemini API Key (iPhone එකේම ආරක්ෂිතව Save වේ)</label>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>Assistant ගේ නම</label>
+        <input id="botNameInput" type="text" placeholder="සහකරු" />
+      </div>
+      <div class="field">
+        <label>සිංහල කටහඬ (Gemini TTS Voice)</label>
+        <select id="voiceSelect">
+          <option value="Kore">Kore (පැහැදිලි / ස්වභාවික)</option>
+          <option value="Puck">Puck (උද්‍යෝගිමත් / මිත්‍රශීලී)</option>
+          <option value="Charon">Charon (ගැඹුරු / පිරිමි)</option>
+          <option value="Aoede">Aoede (මෘදු / ගැහැණු)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Brain Model ID</label>
+        <input id="modelInput" type="text" value="gemini-3.8-flash" />
+      </div>
+      <div class="toggle-row">
+        <span>කටහඬින් උත්තර දෙන්න (Voice Reply)</span>
+        <input id="ttsCheckbox" type="checkbox" checked />
+      </div>
+      <button id="saveSettingsBtn" class="primary-btn">Save කරන්න</button>
+      <button id="clearChatBtn" class="secondary-btn">Chat ඉතිහාසය මකන්න</button>
+    </div>
+  </div>
+
+  <script>
+    const store = {
+      get: (k, def) => {
+        try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }
+        catch { return def; }
+      },
+      set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+    };
+
+    let apiKey = localStorage.getItem('sa_api_key') || '';
+    let botName = localStorage.getItem('sa_bot_name') || 'සහකරු';
+    let voiceName = localStorage.getItem('sa_voice') || 'Kore';
+    let brainModel = localStorage.getItem('sa_model') || 'gemini-3.8-flash';
+    let ttsEnabled = store.get('sa_tts_enabled', true);
+
+    let history = store.get('sa_history', []);
+    let tasks = store.get('sa_tasks', []);
+    let notes = store.get('sa_notes', []);
+    let memories = store.get('sa_memories', []);
+
+    const player = new Audio();
+    let audioUnlocked = false;
+    let mediaRecorder = null;
+    let mediaStream = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let recordTimer = null;
+    let recordSeconds = 0;
+
+    function unlockIOSAudio() {
+      if (audioUnlocked) return;
+      player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      player.play().then(() => { audioUnlocked = true; }).catch(() => {});
+    }
+
+    const messagesEl = document.getElementById('messages');
+    const micOrb = document.getElementById('micOrb');
+    const orbStatus = document.getElementById('orbStatus');
+    const textForm = document.getElementById('textForm');
+    const textInput = document.getElementById('textInput');
+    const netDot = document.getElementById('netDot');
+    const netLabel = document.getElementById('netLabel');
+    const botTitle = document.getElementById('botTitle');
+    const ttsQuickBtn = document.getElementById('ttsQuickBtn');
+    const settingsModal = document.getElementById('settingsModal');
+
+    function updateOnlineStatus() {
+      const online = navigator.onLine;
+      netDot.classList.toggle('offline', !online);
+      netLabel.textContent = online ? 'Online • සූදානම්' : 'Offline • Tasks & Notes විතරයි';
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+        renderWorkspace();
+      });
+    });
+
+    function openSettings() {
+      document.getElementById('apiKeyInput').value = apiKey;
+      document.getElementById('botNameInput').value = botName;
+      document.getElementById('voiceSelect').value = voiceName;
+      document.getElementById('modelInput').value = brainModel;
+      document.getElementById('ttsCheckbox').checked = ttsEnabled;
+      settingsModal.classList.add('open');
+    }
+
+    document.getElementById('settingsBtn').addEventListener('click', openSettings);
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      apiKey = document.getElementById('apiKeyInput').value.trim();
+      botName = document.getElementById('botNameInput').value.trim() || 'සහකරු';
+      voiceName = document.getElementById('voiceSelect').value;
+      brainModel = document.getElementById('modelInput').value.trim() || 'gemini-3.8-flash';
+      ttsEnabled = document.getElementById('ttsCheckbox').checked;
+
+      localStorage.setItem('sa_api_key', apiKey);
+      localStorage.setItem('sa_bot_name', botName);
+      localStorage.setItem('sa_voice', voiceName);
+      localStorage.setItem('sa_model', brainModel);
+      store.set('sa_tts_enabled', ttsEnabled);
+
+      botTitle.textContent = botName;
+      ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
+      settingsModal.classList.remove('open');
+    });
+
+    document.getElementById('clearChatBtn').addEventListener('click', () => {
+      history = [];
+      store.set('sa_history', history);
+      renderMessages();
+      settingsModal.classList.remove('open');
+    });
+
+    ttsQuickBtn.addEventListener('click', () => {
+      ttsEnabled = !ttsEnabled;
+      store.set('sa_tts_enabled', ttsEnabled);
+      ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
+      if (!ttsEnabled) player.pause();
+    });
+
+    function renderMessages() {
+      messagesEl.innerHTML = '';
+      if (history.length === 0) {
+        addBubble('bot', `ආයුබෝවන් මචන්! මම ${botName}. මට සිංහලෙන් කතා කරන්න හෝ ටයිප් කරන්න. වැඩක් බාරදෙන්න, සටහනක් තියන්න, නැත්නම් නිකම් කතා කරන්නත් පුළුවන්.`);
+        return;
+      }
+      history.forEach(item => addBubble(item.role === 'user' ? 'user' : 'bot', item.text, item.action));
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function addBubble(who, text, action = null) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.textContent = text;
+
+      if (action && action.type && action.type !== 'none') {
+        const card = document.createElement('div');
+        card.className = 'action-card';
+        if (action.type === 'save_task') {
+          card.textContent = '✅ Task එක save කළා: ' + action.content;
+        } else if (action.type === 'save_note') {
+          card.textContent = '📝 Note එක save කළා: ' + action.content;
+        } else if (action.type === 'save_memory') {
+          card.textContent = '🧠 මතක තියාගත්තා: ' + action.content;
+        } else if (action.type === 'shortcut') {
+          card.innerHTML = `<div>⚡ iPhone Action: <strong>${escapeHtml(action.command || 'shortcut')}</strong> — ${escapeHtml(action.content || '')}</div>`;
+          const btn = document.createElement('button');
+          btn.className = 'action-btn';
+          btn.textContent = 'iPhone Shortcut එක Run කරන්න';
+          btn.onclick = () => triggerAppleShortcut(action);
+          card.appendChild(btn);
+        }
+        div.appendChild(card);
+      }
+
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function triggerAppleShortcut(action) {
+      const payload = JSON.stringify({
+        command: action.command || 'note',
+        content: action.content || '',
+        time: action.time || '',
+        target: action.target || ''
+      });
+      window.location.href = `shortcuts://run-shortcut?name=SinhalaBridge&input=text&text=${encodeURIComponent(payload)}`;
+    }
+
+    function renderWorkspace() {
+      const tEl = document.getElementById('tasksList');
+      tEl.innerHTML = tasks.length ? '' : '<div style="color:var(--muted);font-size:13px;">තවම Tasks නෑ. "මට ... task එකක් දාපන්" කියලා කියන්න.</div>';
+      tasks.forEach((t, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-item' + (t.done ? ' done' : '');
+        row.innerHTML = `<div class="list-left"><input type="checkbox" ${t.done ? 'checked' : ''} /><span>${escapeHtml(t.text)}</span></div><button class="del-btn">✕</button>`;
+        row.querySelector('input').onchange = () => { tasks[idx].done = !tasks[idx].done; store.set('sa_tasks', tasks); renderWorkspace(); };
+        row.querySelector('.del-btn').onclick = () => { tasks.splice(idx, 1); store.set('sa_tasks', tasks); renderWorkspace(); };
+        tEl.appendChild(row);
+      });
+
+      const nEl = document.getElementById('notesList');
+      nEl.innerHTML = notes.length ? '' : '<div style="color:var(--muted);font-size:13px;">තවම සටහන් නෑ.</div>';
+      notes.forEach((n, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = `<span>${escapeHtml(n.text)}</span><button class="del-btn">✕</button>`;
+        row.querySelector('.del-btn').onclick = () => { notes.splice(idx, 1); store.set('sa_notes', notes); renderWorkspace(); };
+        nEl.appendChild(row);
+      });
+
+      const mEl = document.getElementById('memoriesList');
+      mEl.innerHTML = memories.length ? '' : '<div style="color:var(--muted);font-size:13px;">තවම විශේෂ මතකයන් නෑ.</div>';
+      memories.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = `<span>${escapeHtml(m)}</span><button class="del-btn">✕</button>`;
+        row.querySelector('.del-btn').onclick = () => { memories.splice(idx, 1); store.set('sa_memories', memories); renderWorkspace(); };
+        mEl.appendChild(row);
+      });
+    }
+
+    function buildSystemPrompt() {
+      const now = new Date().toLocaleString('en-LK', { timeZone: 'Asia/Colombo' });
+      return `ඔයාගේ නම "${botName}". ඔයා iPhone 15 Pro Max එකේ වැඩ කරන සුහදශීලී, බුද්ධිමත්, සම්පූර්ණ සිංහල Personal Assistant කෙනෙක්.
+වත්මන් වේලාව (Sri Lanka): ${now}
+පරිශීලකයා ගැන මතකයේ තියෙන දේවල්: ${memories.length ? memories.join(' | ') : 'තවම නැත'}
+දැනට තියෙන Tasks: ${tasks.filter(t => !t.done).map(t => t.text).join(', ') || 'නැත'}
+
+නීති:
+1. සැමවිටම ස්වභාවික ශ්‍රී ලාංකික කටවහර සිංහලෙන් (friendly, natural spoken Sinhala) කෙටියෙන් සහ පැහැදිලිව උත්තර දෙන්න.
+2. Audio එකක් ලැබුණොත්, පරිශීලකයා කිව්ව දේ හරියටම සිංහලෙන් "user_transcript" එකේ ලියන්න.
+3. පරිශීලකයා වැඩක් බාර දුන්නොත්, "action" object එක හරියට පුරවන්න:
+   - වැඩක් / to-do එකක් save කරන්න නම්: {"type":"save_task","content":"..."}
+   - සටහනක් / වියදමක් save කරන්න නම්: {"type":"save_note","content":"..."}
+   - පුද්ගලික තොරතුරක් මතක තියාගන්න නම්: {"type":"save_memory","content":"..."}
+   - iPhone Alarm / Reminder / WhatsApp / Apple Note එකක් නම්: {"type":"shortcut","command":"alarm|reminder|whatsapp|apple_note","content":"...","time":"HH:MM හෝ හිස්","target":"කෙනාගේ නම හෝ හිස්"}
+   - සාමාන්‍ය කතාබහක් නම්: {"type":"none"}
+
+අනිවාර්යයෙන්ම මේ JSON ආකෘතියෙන් විතරක් උත්තර දෙන්න:
+{"user_transcript":"...","reply":"...","action":{"type":"none"}}`;
+    }
+
+    async function sendToGemini({ text = null, audioBase64 = null, audioMime = null }) {
+      if (!apiKey) {
+        openSettings();
+        orbStatus.textContent = 'මුලින්ම Settings වල API Key එක දාන්න';
+        return;
+      }
+      if (!navigator.onLine) {
+        orbStatus.textContent = 'Internet නෑ — Offline Mode';
+        return;
+      }
+
+      setOrbState('thinking', 'හිතමින් ඉන්නවා...');
+
+      const contents = history.slice(-12).map(h => ({
+        role: h.role === 'user' ? 'user' : 'model',
+        parts: [{ text: h.text }]
+      }));
+
+      const userParts = [];
+      if (audioBase64) {
+        userParts.push({ inline_data: { mime_type: audioMime, data: audioBase64 } });
+        userParts.push({ text: 'මේ හඬපටයට සිංහලෙන් සවන් දී JSON ආකෘතියෙන් පිළිතුරු දෙන්න.' });
+      } else {
+        userParts.push({ text });
+      }
+      contents.push({ role: 'user', parts: userParts });
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(brainModel)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: buildSystemPrompt() }] },
+              contents,
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.7
+              }
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'API Error');
+
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        let parsed;
+        try {
+          parsed = JSON.parse(rawText.replace(/^```json\s*|\s*```$/g, '').trim());
+        } catch {
+          parsed = { user_transcript: text || '🎙️ Voice message', reply: rawText, action: { type: 'none' } };
+        }
+
+        const userShown = text || parsed.user_transcript || '🎙️ Voice message';
+        const botReply = parsed.reply || 'සමාවෙන්න මචන්, ඒක හරියට තේරුණේ නෑ.';
+        const action = parsed.action || { type: 'none' };
+
+        if (action.type === 'save_task' && action.content) {
+          tasks.unshift({ text: action.content, done: false });
+          store.set('sa_tasks', tasks);
+        } else if (action.type === 'save_note' && action.content) {
+          notes.unshift({ text: action.content, date: new Date().toISOString() });
+          store.set('sa_notes', notes);
+        } else if (action.type === 'save_memory' && action.content) {
+          memories.push(action.content);
+          store.set('sa_memories', memories);
+        }
+
+        history.push({ role: 'user', text: userShown });
+        history.push({ role: 'model', text: botReply, action });
+        if (history.length > 30) history = history.slice(-30);
+        store.set('sa_history', history);
+
+        renderMessages();
+
+        if (ttsEnabled) {
+          await speakWithGeminiTTS(botReply);
+        } else {
+          setOrbState('idle', 'කතා කරන්න බොත්තම ඔබන්න');
+        }
+      } catch (err) {
+        setOrbState('idle', 'දෝෂයක්: ' + err.message);
+        addBubble('bot', '⚠️ දෝෂයක් ආවා: ' + err.message);
+      }
+    }
+
+    async function speakWithGeminiTTS(text) {
+      setOrbState('speaking', 'කතා කරමින්...');
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `මෙය ස්වභාවික ශ්‍රී ලාංකික සිංහලෙන් පැහැදිලිව කියවන්න: ${text}` }] }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: {
+                  voiceConfig: { prebuiltVoiceConfig: { voiceName } }
+                }
+              }
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'TTS Error');
+
+        const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData || p.inline_data);
+        const inline = part?.inlineData || part?.inline_data;
+        if (!inline?.data) throw new Error('Audio data හමු වුණේ නෑ');
+
+        const mime = inline.mimeType || inline.mime_type || 'audio/wav';
+        const rawBytes = base64ToUint8Array(inline.data);
+        let blob;
+
+        if (mime.includes('L16') || mime.includes('pcm')) {
+          const rateMatch = mime.match(/rate=(\d+)/);
+          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          blob = pcm16ToWavBlob(rawBytes, sampleRate);
+        } else {
+          blob = new Blob([rawBytes], { type: mime.split(';')[0] });
+        }
+
+        const url = URL.createObjectURL(blob);
+        player.src = url;
+        player.onended = () => {
+          URL.revokeObjectURL(url);
+          setOrbState('idle', 'කතා කරන්න බොත්තම ඔබන්න');
+        };
+        player.onerror = () => {
+          URL.revokeObjectURL(url);
+          setOrbState('idle', 'Audio play කරන්න බැරි වුණා');
+        };
+        await player.play();
+      } catch (err) {
+        setOrbState('idle', 'කටහඬ ලැබුණේ නෑ (Text බලන්න)');
+      }
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function pcm16ToWavBlob(pcmBytes, sampleRate) {
+      const buffer = new ArrayBuffer(44 + pcmBytes.length);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + pcmBytes.length, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, pcmBytes.length, true);
+      new Uint8Array(buffer, 44).set(pcmBytes);
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function setOrbState(state, label) {
+      micOrb.className = 'orb' + (state !== 'idle' ? ' ' + state : '');
+      micOrb.textContent = state === 'listening' ? '⏹️' : (state === 'thinking' ? '⏳' : (state === 'speaking' ? '🔊' : '🎙️'));
+      orbStatus.textContent = label;
+    }
+
+    micOrb.addEventListener('click', async () => {
+      unlockIOSAudio();
+      if (!player.paused) {
+        player.pause();
+        setOrbState('idle', 'කතා කරන්න බොත්තම ඔබන්න');
+        return;
+      }
+
+      if (isRecording) {
+        stopRecording();
+      } else {
+        await startRecording();
+      }
+    });
+
+    async function startRecording() {
+      if (!apiKey) { openSettings(); return; }
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const preferredMime = MediaRecorder.isTypeSupported('audio/mp4')
+          ? 'audio/mp4'
+          : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+
+        mediaRecorder = preferredMime
+          ? new MediaRecorder(mediaStream, { mimeType: preferredMime })
+          : new MediaRecorder(mediaStream);
+
+        audioChunks = [];
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const cleanMime = (mediaRecorder.mimeType || preferredMime || 'audio/mp4').split(';')[0];
+          const blob = new Blob(audioChunks, { type: cleanMime });
+          if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64 = reader.result.split(',')[1];
+            sendToGemini({ audioBase64: base64, audioMime: cleanMime });
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        recordSeconds = 0;
+        setOrbState('listening', 'අහගෙන ඉන්නේ... (0s) — ඉවර වුණාම ඔබන්න');
+        recordTimer = setInterval(() => {
+          recordSeconds++;
+          orbStatus.textContent = `අහගෙන ඉන්නේ... (${recordSeconds}s) — ඉවර වුණාම ඔබන්න`;
+        }, 1000);
+      } catch (err) {
+        setOrbState('idle', 'Mic permission දෙන්න ඕනේ (Safari Settings බලන්න)');
+      }
+    }
+
+    function stopRecording() {
+      if (!isRecording) return;
+      isRecording = false;
+      clearInterval(recordTimer);
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    textForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      unlockIOSAudio();
+      const val = textInput.value.trim();
+      if (!val) return;
+      textInput.value = '';
+      sendToGemini({ text: val });
+    });
+
+    botTitle.textContent = botName;
+    ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
+    updateOnlineStatus();
+    renderMessages();
+    renderWorkspace();
+    if (!apiKey) setTimeout(openSettings, 400);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
