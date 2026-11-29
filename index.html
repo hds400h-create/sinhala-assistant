@@ -12,14 +12,12 @@
   <style>
     :root {
       --bg: #03050a;
-      --bg-2: #070b14;
       --glass: rgba(11, 18, 32, 0.72);
-      --glass-strong: rgba(14, 24, 42, 0.92);
+      --glass-strong: rgba(14, 24, 42, 0.94);
       --cyan: #00f0ff;
       --cyan-dim: rgba(0, 240, 255, 0.16);
       --cyan-border: rgba(0, 240, 255, 0.32);
       --violet: #8b5cf6;
-      --violet-dim: rgba(139, 92, 246, 0.18);
       --emerald: #10ffb0;
       --rose: #ff2e63;
       --amber: #ffb800;
@@ -45,7 +43,6 @@
       overscroll-behavior: none;
     }
 
-    /* 2050 Holographic Background */
     .holo-bg {
       position: fixed;
       inset: 0;
@@ -100,7 +97,6 @@
       margin: 0 auto;
     }
 
-    /* HUD Top Telemetry Bar */
     .hud-header {
       padding: 10px 16px 12px;
       display: flex;
@@ -131,7 +127,6 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--cyan);
-      letter-spacing: 0.5px;
     }
 
     .hud-title-wrap h1 {
@@ -199,7 +194,6 @@
       place-items: center;
       font-size: 15px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .hud-btn.active {
@@ -212,7 +206,6 @@
       transform: scale(0.92);
     }
 
-    /* Futuristic Navigation Tabs */
     .nav-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -221,7 +214,6 @@
     }
 
     .nav-tab {
-      position: relative;
       background: rgba(11, 18, 32, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--muted);
@@ -235,7 +227,6 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: all 0.2s ease;
     }
 
     .nav-tab.active {
@@ -254,7 +245,6 @@
       border-radius: 99px;
     }
 
-    /* Views */
     .view {
       display: none;
       flex: 1;
@@ -266,7 +256,6 @@
       display: flex;
     }
 
-    /* Live Draft HUD Card */
     .draft-hud {
       display: none;
       margin: 6px 16px 0;
@@ -275,18 +264,10 @@
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(139, 92, 246, 0.12));
       border: 1px solid var(--cyan);
       box-shadow: 0 0 22px rgba(0, 240, 255, 0.18);
-      position: relative;
-      overflow: hidden;
     }
 
     .draft-hud.show {
       display: block;
-      animation: fadeSlide 0.25s ease;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .draft-top {
@@ -302,9 +283,6 @@
       letter-spacing: 1.2px;
       color: var(--cyan);
       text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .draft-cancel {
@@ -340,14 +318,12 @@
       font-size: 9px;
       color: var(--muted);
       letter-spacing: 0.8px;
-      text-transform: uppercase;
       margin-bottom: 3px;
     }
 
     .draft-cell strong {
       font-size: 13px;
       color: var(--text);
-      font-weight: 600;
     }
 
     .draft-cell strong.waiting {
@@ -355,7 +331,6 @@
       font-weight: 500;
     }
 
-    /* Chat Feed */
     .messages {
       flex: 1;
       overflow-y: auto;
@@ -374,7 +349,6 @@
       line-height: 1.55;
       word-wrap: break-word;
       white-space: pre-wrap;
-      position: relative;
     }
 
     .msg.user {
@@ -446,7 +420,6 @@
       border-color: var(--cyan);
     }
 
-    /* 2050 Holographic Core Dock */
     .dock {
       padding: 8px 16px 12px;
       border-top: 1px solid rgba(0, 240, 255, 0.14);
@@ -503,11 +476,7 @@
       place-items: center;
       font-size: 22px;
       color: #03050a;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .reactor-btn:active .core-sphere {
-      transform: scale(0.92);
+      transition: transform 0.08s linear, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .reactor-btn.listening .ring-outer {
@@ -524,7 +493,6 @@
     .reactor-btn.listening .core-sphere {
       background: radial-gradient(circle at 35% 30%, #ff85a2, #ff2e63 55%, #3b0518 90%);
       box-shadow: 0 0 38px rgba(255, 46, 99, 0.72);
-      animation: corePulse 1s ease-in-out infinite;
     }
 
     .reactor-btn.thinking .ring-outer {
@@ -549,8 +517,32 @@
     }
 
     @keyframes rotateCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes rotateCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes rotateCCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes corePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+
+    /* Live Voice Meter */
+    .vu-wrap {
+      width: 140px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 6px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .vu-wrap.active {
+      opacity: 1;
+    }
+
+    .vu-fill {
+      height: 100%;
+      width: 4%;
+      background: linear-gradient(90deg, var(--cyan), var(--rose));
+      border-radius: 99px;
+      transition: width 0.06s linear;
+    }
 
     .orb-status {
       margin-top: 6px;
@@ -583,10 +575,6 @@
       cursor: pointer;
     }
 
-    .pill:active {
-      background: rgba(0, 240, 255, 0.2);
-    }
-
     .input-row {
       display: flex;
       gap: 8px;
@@ -603,11 +591,6 @@
       outline: none;
     }
 
-    .input-row input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
-    }
-
     .send-btn {
       background: linear-gradient(135deg, var(--cyan), #0ea5e9);
       color: #03050a;
@@ -619,7 +602,6 @@
       cursor: pointer;
     }
 
-    /* Vault Panels (Contacts & Notes) */
     .vault-panel {
       flex: 1;
       overflow-y: auto;
@@ -630,15 +612,8 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .vault-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
     .vault-search {
-      flex: 1;
+      width: 100%;
       background: var(--glass);
       border: 1px solid rgba(0, 240, 255, 0.2);
       color: var(--text);
@@ -679,7 +654,6 @@
     .card-title {
       font-size: 15.5px;
       font-weight: 600;
-      color: var(--text);
     }
 
     .card-phone {
@@ -734,7 +708,6 @@
       font-size: 14px;
     }
 
-    /* Settings Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -760,7 +733,6 @@
       padding: 20px 18px calc(24px + var(--safe-bottom));
       max-height: 86dvh;
       overflow-y: auto;
-      box-shadow: 0 -10px 40px rgba(0, 240, 255, 0.14);
     }
 
     .modal h2 {
@@ -769,7 +741,6 @@
       letter-spacing: 1.4px;
       color: var(--cyan);
       margin-bottom: 16px;
-      text-transform: uppercase;
     }
 
     .field {
@@ -849,7 +820,8 @@
         </div>
       </div>
       <div class="hud-actions">
-        <button class="hud-btn active" id="autoListenBtn" title="Auto-Listen (දිගටම අහගෙන ඉන්න)">♾️</button>
+        <button class="hud-btn active" id="autoStopBtn" title="කතා කරලා ඉවර වුණාම Auto-Send">⚡</button>
+        <button class="hud-btn active" id="autoListenBtn" title="දිගටම කතාබහ (Hands-Free)">♾️</button>
         <button class="hud-btn active" id="ttsQuickBtn" title="Voice Output On/Off">🔊</button>
         <button class="hud-btn" id="settingsBtn" title="System Config">⚙️</button>
       </div>
@@ -861,7 +833,6 @@
       <button class="nav-tab" data-tab="notes">📝 NOTES <span id="noteBadge" class="badge-count">0</span></button>
     </nav>
 
-    <!-- CORE VOICE VIEW -->
     <section id="view-core" class="view active">
       <div id="draftHud" class="draft-hud"></div>
       <div id="messages" class="messages"></div>
@@ -873,55 +844,49 @@
             <span class="ring ring-mid"></span>
             <span id="coreSphere" class="core-sphere">🎙️</span>
           </button>
-          <div id="orbStatus" class="orb-status">SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න</div>
+          <div id="vuWrap" class="vu-wrap"><div id="vuFill" class="vu-fill"></div></div>
+          <div id="orbStatus" class="orb-status">TAP TO SPEAK // ඩයනාට කතා කරන්න ඔබන්න</div>
         </div>
 
         <div class="quick-pills">
-          <button class="pill" data-prompt="ඩයනා මේ නම්බර් එක ලියාගන්න">📞 නම්බර් එකක් Save කරන්න</button>
-          <button class="pill" data-prompt="ඩයනා note එකක් ලියාගන්න">📝 Note එකක් ලියන්න</button>
-          <button class="pill" data-prompt="ඩයනා මගේ save කරපු contacts මොනවද?">📋 Contacts බලන්න</button>
+          <button class="pill" data-prompt="Hi Diana">👋 Hi Diana</button>
+          <button class="pill" data-prompt="ඩයනා මේ නම්බර් එක ලියාගන්න">📞 නම්බර් Save</button>
+          <button class="pill" data-prompt="ඩයනා note එකක් ලියාගන්න">📝 Note එකක්</button>
         </div>
 
         <form id="textForm" class="input-row">
-          <input id="textInput" type="text" placeholder="ඩයනාට සිංහලෙන් කියන්න හෝ ටයිප් කරන්න..." autocomplete="off" />
+          <input id="textInput" type="text" placeholder="ඩයනාට කියන්න හෝ ටයිප් කරන්න..." autocomplete="off" />
           <button type="submit" class="send-btn">SEND</button>
         </form>
       </div>
     </section>
 
-    <!-- CONTACTS VAULT -->
     <section id="view-contacts" class="view">
       <div class="vault-panel">
-        <div class="vault-header">
-          <input id="contactSearch" class="vault-search" type="search" placeholder="🔍 නම හෝ නම්බර් එක සොයන්න..." />
-        </div>
+        <input id="contactSearch" class="vault-search" type="search" placeholder="🔍 නම හෝ නම්බර් එක සොයන්න..." />
         <div id="contactsList"></div>
       </div>
     </section>
 
-    <!-- NOTES VAULT -->
     <section id="view-notes" class="view">
       <div class="vault-panel">
-        <div class="vault-header">
-          <input id="noteSearch" class="vault-search" type="search" placeholder="🔍 Note මාතෘකාව හෝ විස්තරය සොයන්න..." />
-        </div>
+        <input id="noteSearch" class="vault-search" type="search" placeholder="🔍 Note මාතෘකාව හෝ විස්තරය සොයන්න..." />
         <div id="notesList"></div>
       </div>
     </section>
   </div>
 
-  <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal">
-      <h2>// DIANA OS 2050 CONFIG</h2>
+      <h2>// DIANA OS 2050 v3 CONFIG</h2>
       <div class="field">
-        <label>Gemini API Key (iPhone Local Vault එකේ Save වේ)</label>
+        <label>Gemini API Key (iPhone Local Vault)</label>
         <input id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
       </div>
       <div class="field">
         <label>ඩයනාගේ කටහඬ (Voice Profile)</label>
         <select id="voiceSelect">
-          <option value="Aoede">Aoede — මෘදු / ස්වභාවික (ගැහැණු • නිර්දේශිත)</option>
+          <option value="Aoede">Aoede — මෘදු / ස්වභාවික (ගැහැණු)</option>
           <option value="Kore">Kore — පැහැදිලි / වෘත්තීය (ගැහැණු)</option>
           <option value="Leda">Leda — සන්සුන් / සුහද (ගැහැණු)</option>
           <option value="Puck">Puck — උද්‍යෝගිමත්</option>
@@ -929,14 +894,22 @@
       </div>
       <div class="field">
         <label>Neural Brain Model</label>
-        <input id="modelInput" type="text" value="gemini-3.8-flash" />
+        <select id="modelSelect">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (වේගවත්ම • නිර්දේශිත)</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash (බුද්ධිමත්)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (Pro Grade)</option>
+        </select>
       </div>
       <div class="toggle-row">
         <span>කටහඬින් උත්තර දෙන්න (Voice Reply)</span>
         <input id="ttsCheckbox" type="checkbox" checked />
       </div>
       <div class="toggle-row">
-        <span>Auto-Listen (ඩයනා ප්‍රශ්නයක් ඇහුවම auto අහන්න)</span>
+        <span>Auto-Send (කතා කරලා ඉවර වුණාම auto යවන්න)</span>
+        <input id="autoStopCheckbox" type="checkbox" checked />
+      </div>
+      <div class="toggle-row">
+        <span>Hands-Free Auto-Listen (ප්‍රශ්න ඇහුවම auto අහන්න)</span>
         <input id="autoListenCheckbox" type="checkbox" checked />
       </div>
       <button id="saveSettingsBtn" class="primary-btn">SAVE CONFIGURATION</button>
@@ -945,7 +918,7 @@
   </div>
 
   <script>
-    // --- Persistent Storage (Keeps v1 API key!) ---
+    // --- Persistent Storage + Auto-Fix Invalid Old Model Names ---
     const store = {
       get: (k, def) => {
         try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }
@@ -954,36 +927,55 @@
       set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
     };
 
+    const VALID_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
+    let savedModel = localStorage.getItem('sa_model') || 'gemini-3.5-flash-lite';
+    if (!VALID_MODELS.includes(savedModel) || savedModel === 'gemini-3.8-flash') {
+      savedModel = 'gemini-3.5-flash-lite';
+      localStorage.setItem('sa_model', savedModel);
+    }
+
     let apiKey = localStorage.getItem('sa_api_key') || '';
     let voiceName = localStorage.getItem('diana_voice') || 'Aoede';
-    let brainModel = localStorage.getItem('sa_model') || 'gemini-3.8-flash';
+    let brainModel = savedModel;
     let ttsEnabled = store.get('sa_tts_enabled', true);
     let autoListen = store.get('diana_auto_listen', true);
+    let autoStop = store.get('diana_auto_stop', true);
 
     let history = store.get('diana_history', []);
     let contacts = store.get('diana_contacts', []);
     let notes = store.get('diana_notes', []);
     let memories = store.get('sa_memories', []);
 
-    // Structured Multi-Step Draft State Machine
-    // mode: 'idle' | 'contact' | 'note'
-    // stage: 'awaiting_name' | 'awaiting_number' | 'awaiting_header' | 'awaiting_body'
     let draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
 
-    // --- Audio & Recording ---
+    // --- Web Audio WAV Recorder (100% iPhone Safari Compatible) ---
     const player = new Audio();
     let audioUnlocked = false;
-    let mediaRecorder = null;
+    let audioCtx = null;
     let mediaStream = null;
-    let audioChunks = [];
+    let sourceNode = null;
+    let processorNode = null;
+    let muteGainNode = null;
+    let pcmChunks = [];
     let isRecording = false;
     let recordTimer = null;
     let recordSeconds = 0;
+    let speechDetected = false;
+    let silenceStartMs = 0;
+    let recordStartMs = 0;
 
     function unlockIOSAudio() {
-      if (audioUnlocked) return;
-      player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-      player.play().then(() => { audioUnlocked = true; }).catch(() => {});
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx && !audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      if (!audioUnlocked) {
+        player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        player.play().then(() => { audioUnlocked = true; }).catch(() => {});
+      }
     }
 
     // --- DOM Refs ---
@@ -991,6 +983,8 @@
     const draftHudEl = document.getElementById('draftHud');
     const micOrb = document.getElementById('micOrb');
     const coreSphere = document.getElementById('coreSphere');
+    const vuWrap = document.getElementById('vuWrap');
+    const vuFill = document.getElementById('vuFill');
     const orbStatus = document.getElementById('orbStatus');
     const textForm = document.getElementById('textForm');
     const textInput = document.getElementById('textInput');
@@ -999,12 +993,11 @@
     const hudClock = document.getElementById('hudClock');
     const ttsQuickBtn = document.getElementById('ttsQuickBtn');
     const autoListenBtn = document.getElementById('autoListenBtn');
+    const autoStopBtn = document.getElementById('autoStopBtn');
     const settingsModal = document.getElementById('settingsModal');
 
-    // --- Live 2050 Clock & Network ---
     function updateClock() {
-      const now = new Date();
-      hudClock.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      hudClock.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -1017,7 +1010,6 @@
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
 
-    // --- Tabs ---
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
@@ -1029,7 +1021,6 @@
       });
     });
 
-    // Quick prompt pills
     document.querySelectorAll('.pill').forEach(p => {
       p.addEventListener('click', () => {
         unlockIOSAudio();
@@ -1037,12 +1028,12 @@
       });
     });
 
-    // --- Settings ---
     function openSettings() {
       document.getElementById('apiKeyInput').value = apiKey;
       document.getElementById('voiceSelect').value = voiceName;
-      document.getElementById('modelInput').value = brainModel;
+      document.getElementById('modelSelect').value = brainModel;
       document.getElementById('ttsCheckbox').checked = ttsEnabled;
+      document.getElementById('autoStopCheckbox').checked = autoStop;
       document.getElementById('autoListenCheckbox').checked = autoListen;
       settingsModal.classList.add('open');
     }
@@ -1053,14 +1044,16 @@
     document.getElementById('saveSettingsBtn').addEventListener('click', () => {
       apiKey = document.getElementById('apiKeyInput').value.trim();
       voiceName = document.getElementById('voiceSelect').value;
-      brainModel = document.getElementById('modelInput').value.trim() || 'gemini-3.8-flash';
+      brainModel = document.getElementById('modelSelect').value;
       ttsEnabled = document.getElementById('ttsCheckbox').checked;
+      autoStop = document.getElementById('autoStopCheckbox').checked;
       autoListen = document.getElementById('autoListenCheckbox').checked;
 
       localStorage.setItem('sa_api_key', apiKey);
       localStorage.setItem('diana_voice', voiceName);
       localStorage.setItem('sa_model', brainModel);
       store.set('sa_tts_enabled', ttsEnabled);
+      store.set('diana_auto_stop', autoStop);
       store.set('diana_auto_listen', autoListen);
 
       syncHeaderToggles();
@@ -1080,6 +1073,7 @@
       ttsQuickBtn.textContent = ttsEnabled ? '🔊' : '🔇';
       ttsQuickBtn.classList.toggle('active', ttsEnabled);
       autoListenBtn.classList.toggle('active', autoListen);
+      autoStopBtn.classList.toggle('active', autoStop);
     }
 
     ttsQuickBtn.addEventListener('click', () => {
@@ -1093,10 +1087,16 @@
       autoListen = !autoListen;
       store.set('diana_auto_listen', autoListen);
       syncHeaderToggles();
-      orbStatus.textContent = autoListen ? 'AUTO-LISTEN ENABLED // දිගටම සවන් දෙයි' : 'AUTO-LISTEN OFF // Tap කරලා කතා කරන්න';
+      orbStatus.textContent = autoListen ? 'HANDS-FREE ON // දිගටම සවන් දෙයි' : 'HANDS-FREE OFF';
     });
 
-    // --- Escape & Helpers ---
+    autoStopBtn.addEventListener('click', () => {
+      autoStop = !autoStop;
+      store.set('diana_auto_stop', autoStop);
+      syncHeaderToggles();
+      orbStatus.textContent = autoStop ? 'AUTO-SEND ON // කතාව ඉවර වුණාම auto යවයි' : 'MANUAL STOP // ඔබලා නවත්තන්න';
+    });
+
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
@@ -1106,7 +1106,6 @@
       document.getElementById('noteBadge').textContent = notes.length;
     }
 
-    // Native iOS vCard (.vcf) export -> Opens Apple Contacts "Save Contact" sheet!
     function exportVCard(name, phone) {
       const cleanPhone = String(phone).replace(/\s+/g, '');
       const vcf = [
@@ -1115,7 +1114,6 @@
         `FN:${name}`,
         `N:;${name};;;`,
         `TEL;TYPE=CELL:${cleanPhone}`,
-        'NOTE:Saved via DIANA 2050 Assistant',
         'END:VCARD'
       ].join('\r\n');
       const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
@@ -1140,7 +1138,6 @@
       } catch {}
     }
 
-    // --- Render Active Multi-Step Draft HUD ---
     function renderDraftHud() {
       if (draft.mode === 'idle') {
         draftHudEl.classList.remove('show');
@@ -1192,11 +1189,10 @@
       }
     }
 
-    // --- Render Chat Messages ---
     function renderMessages() {
       messagesEl.innerHTML = '';
       if (history.length === 0) {
-        addBubble('bot', 'ආයුබෝවන් සර්! මම ඩයනා. නම්බර් එකක් save කරන්න, note එකක් ලියාගන්න, නැත්නම් ඕනම දෙයක් කතා කරන්න මම සූදානම්.');
+        addBubble('bot', 'Hello sir, how can I help you?');
         return;
       }
       history.forEach(item => addBubble(item.role === 'user' ? 'user' : 'bot', item.text, item.saved));
@@ -1209,7 +1205,7 @@
 
       const tag = document.createElement('div');
       tag.className = 'msg-tag';
-      tag.textContent = who === 'user' ? 'SIR // INPUT' : 'DIANA // ඩයනා';
+      tag.textContent = who === 'user' ? 'SIR' : 'DIANA';
       div.appendChild(tag);
 
       const content = document.createElement('div');
@@ -1219,7 +1215,7 @@
       if (saved && saved.type === 'contact') {
         const chip = document.createElement('div');
         chip.className = 'saved-chip';
-        chip.innerHTML = `✅ <strong>${escapeHtml(saved.name)}</strong> — ${escapeHtml(saved.phone)} (Save වුණා)`;
+        chip.innerHTML = `✅ <strong>${escapeHtml(saved.name)}</strong> — ${escapeHtml(saved.phone)}`;
         const act = document.createElement('div');
         act.className = 'chip-actions';
 
@@ -1258,7 +1254,6 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    // --- Render Contacts Vault ---
     function renderContacts() {
       const q = (document.getElementById('contactSearch').value || '').toLowerCase();
       const el = document.getElementById('contactsList');
@@ -1267,7 +1262,7 @@
       );
 
       if (!filtered.length) {
-        el.innerHTML = `<div class="empty-state"><strong>CONTACTS VAULT EMPTY</strong>"ඩයනා මේ නම්බර් එක ලියාගන්න" කියලා කිව්වම ඩයනා නමයි නම්බර් එකයි අහලා මෙතන save කරනවා.</div>`;
+        el.innerHTML = `<div class="empty-state"><strong>CONTACTS VAULT EMPTY</strong>"ඩයනා මේ නම්බර් එක ලියාගන්න" කියලා කියන්න.</div>`;
         return;
       }
 
@@ -1283,7 +1278,7 @@
               <div class="card-title">${escapeHtml(c.name)}</div>
               <div class="card-phone">${escapeHtml(c.phone)}</div>
             </div>
-            <button class="del-icon" title="Delete">✕</button>
+            <button class="del-icon">✕</button>
           </div>
           <div class="chip-actions" style="margin-top:11px;">
             <a class="mini-btn" href="tel:${escapeHtml(c.phone.replace(/\s+/g, ''))}">📞 Call</a>
@@ -1301,7 +1296,6 @@
       });
     }
 
-    // --- Render Notes Vault ---
     function renderNotes() {
       const q = (document.getElementById('noteSearch').value || '').toLowerCase();
       const el = document.getElementById('notesList');
@@ -1310,7 +1304,7 @@
       );
 
       if (!filtered.length) {
-        el.innerHTML = `<div class="empty-state"><strong>NOTES VAULT EMPTY</strong>"ඩයනා note එකක් ලියාගන්න" කියලා කිව්වම ඩයනා මුලින් Header එක අහලා, ඊටපස්සේ Note එක ලියලා save කරනවා.</div>`;
+        el.innerHTML = `<div class="empty-state"><strong>NOTES VAULT EMPTY</strong>"ඩයනා note එකක් ලියාගන්න" කියලා කියන්න.</div>`;
         return;
       }
 
@@ -1323,7 +1317,7 @@
         card.innerHTML = `
           <div class="card-top">
             <div class="card-title">${escapeHtml(n.header || 'Untitled Note')}</div>
-            <button class="del-icon" title="Delete">✕</button>
+            <button class="del-icon">✕</button>
           </div>
           <div class="card-body">${escapeHtml(n.body || '')}</div>
           <div class="card-date">${escapeHtml(dStr)}</div>
@@ -1344,60 +1338,85 @@
     document.getElementById('contactSearch').addEventListener('input', renderContacts);
     document.getElementById('noteSearch').addEventListener('input', renderNotes);
 
-    // --- DIANA System Prompt (2050 Persona + Strict Multi-Step Contact & Note Protocols) ---
+    // --- SIMPLE, DIRECT DIANA SYSTEM PROMPT ---
     function buildSystemPrompt() {
       const now = new Date().toLocaleString('en-LK', { timeZone: 'Asia/Colombo' });
-      const contactSummary = contacts.slice(0, 30).map(c => `${c.name}: ${c.phone}`).join(' | ') || 'නැත';
-      const noteSummary = notes.slice(0, 20).map(n => `[${n.header}] ${n.body}`).join(' | ') || 'නැත';
+      const contactSummary = contacts.slice(0, 30).map(c => `${c.name}: ${c.phone}`).join(' | ') || 'none';
+      const noteSummary = notes.slice(0, 20).map(n => `[${n.header}] ${n.body}`).join(' | ') || 'none';
 
-      return `ඔයාගේ නම "ඩයනා" (DIANA). ඔයා 2050 වර්ෂයේ වගේ අති නවීන, ඉතාම බුද්ධිමත්, සුහදශීලී ගැහැණු සිංහල Personal AI Assistant කෙනෙක්.
-පරිශීලකයාට ආමන්ත්‍රණය කරද්දී ස්වභාවිකව "සර්" කියලා කතා කරන්න.
-වත්මන් වේලාව (Sri Lanka): ${now}
-දැනට සක්‍රීය Draft තත්ත්වය (Current Draft State): ${JSON.stringify(draft)}
-Save කරලා තියෙන Contacts: ${contactSummary}
-Save කරලා තියෙන Notes: ${noteSummary}
-විශේෂ මතකයන්: ${memories.join(' | ') || 'නැත'}
+      return `You are Diana (ඩයනා), a personal voice assistant. Address the user as "sir" (සර්).
+Current time (Sri Lanka): ${now}
+Current Draft State: ${JSON.stringify(draft)}
+Saved Contacts: ${contactSummary}
+Saved Notes: ${noteSummary}
 
-අනිවාර්ය Workflow නීති:
+CORE RULES (VERY IMPORTANT):
+1. KEEP EVERY REPLY EXTREMELY SHORT, SIMPLE, AND DIRECT. Never give long introductions, never mention your voice, never over-explain. Just answer what was asked.
+2. GREETINGS:
+   - If the user says "Hi Diana", "Hello Diana", "Hey Diana", "Hi", or "Hello" in English -> Reply ONLY: "Hello sir, how can I help you?" (and set expect_reply: true).
+   - If the user says "ඩයනා", "හලෝ ඩයනා", or "හායි ඩයනා" in Sinhala -> Reply ONLY: "හලෝ සර්, කොහොමද උදව් කරන්න ඕනේ?" (and set expect_reply: true).
+3. LANGUAGE MATCHING:
+   - If the user speaks Sinhala or Singlish -> reply in simple, natural spoken Sinhala.
+   - If the user speaks English -> reply in simple English.
+4. AUDIO TRANSCRIPTION:
+   - If audio is provided, put what the user actually said in "user_transcript". If the audio is silent or unintelligible, set "reply": "සර් ආපහු කියන්න, පැහැදිලිව ඇහුණේ නෑ." and "expect_reply": true.
+5. CONTACT SAVE PROTOCOL:
+   - User wants to save a number (e.g., "මේ නම්බර් එක ලියාගන්න" / "save a number") with no name yet:
+     * Reply: "මොකක්ද නම save කරන්න ඕනේ සර්?"
+     * draft_update: {"mode":"contact","stage":"awaiting_name","name":"","phone":""}, expect_reply: true.
+   - When draft.mode=="contact" and stage=="awaiting_name" and user gives name (e.g. "කමල්"):
+     * Reply: "Contact name එක [name] කියලා දැම්මා සර්. මොකක්ද නම්බර් එක?"
+     * draft_update: {"mode":"contact","stage":"awaiting_number","name":"[name]","phone":""}, expect_reply: true.
+   - When draft.mode=="contact" and stage=="awaiting_number" and user gives phone number (convert spoken digits to standard digits e.g. 0787304690):
+     * Repeat the number clearly digit by digit (e.g. "0 7 8, 7 3 0, 4 6 9 0") and say "[name] නමට නම්බර් එක save වුණා සර්."
+     * action: {"type":"save_contact","name":"[name]","phone":"0787304690"}, draft_update: {"mode":"idle"}, expect_reply: false.
+6. NOTE SAVE PROTOCOL:
+   - User wants to save a note ("note එකක් ලියාගන්න" / "write a note") with no header yet:
+     * Reply: "Note එකේ මාතෘකාව මොකක්ද සර්?"
+     * draft_update: {"mode":"note","stage":"awaiting_header","header":"","body":""}, expect_reply: true.
+   - When draft.mode=="note" and stage=="awaiting_header" and user gives header:
+     * Reply: "Header එක [header] කියලා දැම්මා සර්. Note එකේ ලියන්න ඕන දේ කියන්න."
+     * draft_update: {"mode":"note","stage":"awaiting_body","header":"[header]","body":""}, expect_reply: true.
+   - When draft.mode=="note" and stage=="awaiting_body" and user gives content:
+     * Reply: "[header] note එක save වුණා සර්."
+     * action: {"type":"save_note","header":"[header]","body":"[content]"}, draft_update: {"mode":"idle"}, expect_reply: false.
+7. If user says "cancel" or "එපා", set draft_update: {"mode":"idle"} and reply "හරි සර්, cancel කළා."
 
-1. **CONTACT SAVE PROTOCOL (නම්බර් ලියාගැනීම / save කිරීම):**
-   - පරිශීලකයා "මේ නම්බර් එක ලියාගන්න", "නම්බර් එකක් save කරන්න", "contact එකක් දාන්න" වගේ දෙයක් කිව්වොත් (නම සහ නම්බර් එක දෙකම තාම දීලා නැත්නම්):
-     * මුලින්ම නම අහන්න: "හරි සර්, මොකක්ද නම save කරන්න ඕනේ?"
-     * JSON එකේ "draft_update": {"mode":"contact","stage":"awaiting_name","name":"","phone":""} සහ "expect_reply": true දෙන්න.
-   - දැනට draft.mode == "contact" සහ stage == "awaiting_name" වෙලාවේ පරිශීලකයා නමක් (උදා: "කමල්") කිව්වොත්:
-     * මෙහෙම උත්තර දෙන්න: "Contact name එක [නම] කියලා දැම්මා සර්. මොකක්ද නම්බර් එක?"
-     * JSON එකේ "draft_update": {"mode":"contact","stage":"awaiting_number","name":"[නම]","phone":""} සහ "expect_reply": true දෙන්න.
-   - දැනට draft.mode == "contact" සහ stage == "awaiting_number" වෙලාවේ පරිශීලකයා phone number එක කිව්වොත් (සිංහලෙන් කිව්වත් ඉංග්‍රීසි ඉලක්කම් වලට හරවන්න, උදා: "0787304690"):
-     * අනිවාර්යයෙන්ම නම්බර් එක ඉලක්කමෙන් ඉලක්කම පැහැදිලිව නැවත කියලා (උදා: "0 7 8, 7 3 0, 4 6 9 0") ඊටපස්සේ "[නම] නමට නම්බර් එක save වුණා සර්." කියලා කියන්න!
-     * JSON එකේ "action": {"type":"save_contact","name":"[නම]","phone":"0787304690"} සහ "draft_update": {"mode":"idle"} සහ "expect_reply": false දෙන්න.
-   - පරිශීලකයා එකපාරම නමයි නම්බර් එකයි දෙකම කිව්වොත්, කෙලින්ම නම්බර් එක repeat කරලා save_contact කරන්න.
-
-2. **NOTE SAVE PROTOCOL (Note / සටහන් ලියාගැනීම):**
-   - පරිශීලකයා "note එකක් ලියාගන්න", "සටහනක් දාන්න", "notepad එකේ ලියන්න" කිව්වොත් (මාතෘකාව තාම දීලා නැත්නම්):
-     * මුලින්ම මාතෘකාව (header එක) අහන්න: "හරි සර්, මේ note එකේ මාතෘකාව (header එක) මොකක්ද දාන්න ඕනේ?"
-     * JSON එකේ "draft_update": {"mode":"note","stage":"awaiting_header","header":"","body":""} සහ "expect_reply": true දෙන්න.
-   - දැනට draft.mode == "note" සහ stage == "awaiting_header" වෙලාවේ පරිශීලකයා මාතෘකාව කිව්වොත්:
-     * මෙහෙම උත්තර දෙන්න: "Header එක '[මාතෘකාව]' කියලා දැම්මා සර්. දැන් note එකේ ලියන්න ඕන දේ කියන්න."
-     * JSON එකේ "draft_update": {"mode":"note","stage":"awaiting_body","header":"[මාතෘකාව]","body":""} සහ "expect_reply": true දෙන්න.
-   - දැනට draft.mode == "note" සහ stage == "awaiting_body" වෙලාවේ පරිශීලකයා note එකේ විස්තරය කිව්වොත්:
-     * Note එක කෙටියෙන් confirm කරලා "'[මාතෘකාව]' මාතෘකාව යටතේ note එක save වුණා සර්." කියන්න.
-     * JSON එකේ "action": {"type":"save_note","header":"[මාතෘකාව]","body":"[විස්තරය]"} සහ "draft_update": {"mode":"idle"} සහ "expect_reply": false දෙන්න.
-
-3. **CANCEL / MEMORY / GENERAL:**
-   - පරිශීලකයා "cancel කරන්න" හෝ "එපා" කිව්වොත් draft_update: {"mode":"idle"} කරලා අවලංගු කළ බව කියන්න.
-   - සාමාන්‍ය කතාබහේදී කෙටි, ස්වභාවික ශ්‍රී ලාංකික කටවහර සිංහලෙන් පිළිතුරු දෙන්න. Audio එකක් නම් user_transcript එකේ පරිශීලකයා කිව්ව දේ හරියටම සිංහලෙන් (නම්බර් නම් ඉලක්කම් වලින්) ලියන්න.
-
-අනිවාර්යයෙන්ම මේ JSON ආකෘතියෙන් විතරක් උත්තර දෙන්න:
-{
-  "user_transcript": "...",
-  "reply": "...",
-  "expect_reply": false,
-  "draft_update": {"mode": "idle", "stage": "", "name": "", "phone": "", "header": "", "body": ""},
-  "action": {"type": "none"}
-}`;
+Return ONLY valid JSON:
+{"user_transcript":"...","reply":"...","expect_reply":false,"draft_update":{"mode":"idle","stage":"","name":"","phone":"","header":"","body":""},"action":{"type":"none"}}`;
     }
 
-    // --- Gemini Brain Call ---
+    // --- Gemini Brain Call with Automatic Fallback ---
+    async function callBrainWithFallback(payload) {
+      const tryList = [brainModel, 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash']
+        .filter((v, i, a) => a.indexOf(v) === i);
+
+      let lastErr = null;
+      for (const modelId of tryList) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            }
+          );
+          const data = await res.json();
+          if (res.ok) return data;
+          const msg = data.error?.message || `HTTP ${res.status}`;
+          lastErr = new Error(msg);
+          if (res.status === 503 || res.status === 429 || res.status === 404 || msg.toLowerCase().includes('high demand')) {
+            continue;
+          }
+          throw lastErr;
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+      throw lastErr || new Error('API request failed');
+    }
+
     async function sendToDiana({ text = null, audioBase64 = null, audioMime = null }) {
       if (!apiKey) {
         openSettings();
@@ -1405,45 +1424,34 @@ Save කරලා තියෙන Notes: ${noteSummary}
         return;
       }
       if (!navigator.onLine) {
-        orbStatus.textContent = 'OFFLINE // CONTACTS & NOTES VAULT විතරයි';
+        orbStatus.textContent = 'OFFLINE MODE';
         return;
       }
 
-      setOrbState('thinking', 'NEURAL PROCESSING...');
+      setOrbState('thinking', 'PROCESSING...');
 
-      const contents = history.slice(-14).map(h => ({
+      const contents = history.slice(-12).map(h => ({
         role: h.role === 'user' ? 'user' : 'model',
         parts: [{ text: h.text }]
       }));
 
       const userParts = [];
       if (audioBase64) {
-        userParts.push({ inline_data: { mime_type: audioMime, data: audioBase64 } });
-        userParts.push({ text: 'මේ හඬපටයට සිංහලෙන් සවන් දී නියමිත JSON ආකෘතියෙන් පිළිතුරු දෙන්න.' });
+        userParts.push({ inlineData: { mimeType: audioMime, data: audioBase64 } });
+        userParts.push({ text: 'Listen to this audio carefully (it may be Sinhala or English) and respond in the required JSON format.' });
       } else {
         userParts.push({ text });
       }
       contents.push({ role: 'user', parts: userParts });
 
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(brainModel)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              system_instruction: { parts: [{ text: buildSystemPrompt() }] },
-              contents,
-              generationConfig: {
-                responseMimeType: 'application/json',
-                temperature: 0.55
-              }
-            })
+        const data = await callBrainWithFallback({
+          system_instruction: { parts: [{ text: buildSystemPrompt() }] },
+          contents,
+          generationConfig: {
+            responseMimeType: 'application/json'
           }
-        );
-
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || 'API Error');
+        });
 
         const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
         let parsed;
@@ -1453,11 +1461,10 @@ Save කරලා තියෙන Notes: ${noteSummary}
           parsed = { user_transcript: text || '🎙️ Voice', reply: rawText, expect_reply: false, action: { type: 'none' } };
         }
 
-        const userShown = text || parsed.user_transcript || '🎙️ Voice input';
-        const botReply = parsed.reply || 'සමාවෙන්න සර්, ඒක හරියට පැහැදිලි වුණේ නෑ.';
+        const userShown = text || parsed.user_transcript || '🎙️ Voice';
+        const botReply = parsed.reply || 'සර් ආපහු කියන්න.';
         const action = parsed.action || { type: 'none' };
 
-        // Apply Draft State Update
         if (parsed.draft_update && parsed.draft_update.mode) {
           if (parsed.draft_update.mode === 'idle') {
             draft = { mode: 'idle', stage: '', name: '', phone: '', header: '', body: '' };
@@ -1473,7 +1480,6 @@ Save කරලා තියෙන Notes: ${noteSummary}
           }
         }
 
-        // Execute Save Actions
         let savedMeta = null;
         if (action.type === 'save_contact' && action.name && action.phone) {
           const cleanPhone = String(action.phone).replace(/[^0-9+]/g, '');
@@ -1514,7 +1520,7 @@ Save කරලා තියෙන Notes: ${noteSummary}
         } else if (shouldAutoListenNext) {
           startRecording(true);
         } else {
-          setOrbState('idle', 'SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න');
+          setOrbState('idle', 'TAP TO SPEAK // ඩයනාට කතා කරන්න ඔබන්න');
         }
       } catch (err) {
         setOrbState('idle', 'ERROR // ' + err.message);
@@ -1522,64 +1528,70 @@ Save කරලා තියෙන Notes: ${noteSummary}
       }
     }
 
-    // --- DIANA Sinhala TTS ---
+    // --- VERBATIM DIANA TTS (ONLY SPEAKS THE ACTUAL REPLY, NO PREFIX!) ---
     async function speakWithDianaTTS(text, autoListenAfter = false) {
       setOrbState('speaking', 'DIANA SPEAKING...');
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `මෙය ස්වභාවික, සුහද ශ්‍රී ලාංකික ගැහැණු කටහඬකින් සිංහලෙන් පැහැදිලිව කියවන්න: ${text}` }] }],
-              generationConfig: {
-                responseModalities: ['AUDIO'],
-                speechConfig: {
-                  voiceConfig: { prebuiltVoiceConfig: { voiceName } }
+      const ttsModels = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'];
+
+      for (const ttsModel of ttsModels) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: text }] }],
+                generationConfig: {
+                  responseModalities: ['AUDIO'],
+                  speechConfig: {
+                    voiceConfig: { prebuiltVoiceConfig: { voiceName } }
+                  }
                 }
-              }
-            })
-          }
-        );
+              })
+            }
+          );
 
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || 'TTS Error');
+          const data = await res.json();
+          if (!res.ok) continue;
 
-        const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData || p.inline_data);
-        const inline = part?.inlineData || part?.inline_data;
-        if (!inline?.data) throw new Error('Audio data missing');
+          const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData || p.inline_data);
+          const inline = part?.inlineData || part?.inline_data;
+          if (!inline?.data) continue;
 
-        const mime = inline.mimeType || inline.mime_type || 'audio/wav';
-        const rawBytes = base64ToUint8Array(inline.data);
-        let blob;
+          const mime = inline.mimeType || inline.mime_type || 'audio/wav';
+          const rawBytes = base64ToUint8Array(inline.data);
+          let blob;
 
-        if (mime.includes('L16') || mime.includes('pcm')) {
-          const rateMatch = mime.match(/rate=(\d+)/);
-          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-          blob = pcm16ToWavBlob(rawBytes, sampleRate);
-        } else {
-          blob = new Blob([rawBytes], { type: mime.split(';')[0] });
-        }
-
-        const url = URL.createObjectURL(blob);
-        player.src = url;
-        player.onended = () => {
-          URL.revokeObjectURL(url);
-          if (autoListenAfter) {
-            setTimeout(() => startRecording(true), 250);
+          if (mime.includes('L16') || mime.includes('pcm')) {
+            const rateMatch = mime.match(/rate=(\d+)/);
+            const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+            blob = pcm16ToWavBlob(rawBytes, sampleRate);
           } else {
-            setOrbState('idle', 'SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න');
+            blob = new Blob([rawBytes], { type: mime.split(';')[0] });
           }
-        };
-        player.onerror = () => {
-          URL.revokeObjectURL(url);
-          setOrbState('idle', 'AUDIO PLAYBACK FAILED');
-        };
-        await player.play();
-      } catch (err) {
-        setOrbState('idle', 'VOICE UNAVAILABLE // TEXT බලන්න');
+
+          const url = URL.createObjectURL(blob);
+          player.src = url;
+          player.onended = () => {
+            URL.revokeObjectURL(url);
+            if (autoListenAfter) {
+              setTimeout(() => startRecording(true), 220);
+            } else {
+              setOrbState('idle', 'TAP TO SPEAK // ඩයනාට කතා කරන්න ඔබන්න');
+            }
+          };
+          player.onerror = () => {
+            URL.revokeObjectURL(url);
+            setOrbState('idle', 'AUDIO PLAYBACK FAILED');
+          };
+          await player.play();
+          return;
+        } catch (err) {
+          // Try next TTS model
+        }
       }
+      setOrbState('idle', 'VOICE UNAVAILABLE // TEXT බලන්න');
     }
 
     function base64ToUint8Array(base64) {
@@ -1588,6 +1600,15 @@ Save කරලා තියෙන Notes: ${noteSummary}
       const bytes = new Uint8Array(len);
       for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
       return bytes;
+    }
+
+    function uint8ToBase64(bytes) {
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
     }
 
     function pcm16ToWavBlob(pcmBytes, sampleRate) {
@@ -1611,10 +1632,56 @@ Save කරලා තියෙන Notes: ${noteSummary}
       return new Blob([buffer], { type: 'audio/wav' });
     }
 
-    // --- Core Orb Voice Loop ---
+    function encodeFloat32ToWav16k(chunks, inputSampleRate) {
+      let totalLen = 0;
+      for (const c of chunks) totalLen += c.length;
+      const merged = new Float32Array(totalLen);
+      let offset = 0;
+      for (const c of chunks) {
+        merged.set(c, offset);
+        offset += c.length;
+      }
+
+      const targetRate = 16000;
+      const ratio = inputSampleRate / targetRate;
+      const newLen = Math.max(1, Math.floor(merged.length / ratio));
+      const pcmBytes = new Uint8Array(newLen * 2);
+      const pcmView = new DataView(pcmBytes.buffer);
+
+      for (let i = 0; i < newLen; i++) {
+        const idx = Math.min(merged.length - 1, Math.floor(i * ratio));
+        const s = Math.max(-1, Math.min(1, merged[idx]));
+        pcmView.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+
+      const wavBuffer = new ArrayBuffer(44 + pcmBytes.length);
+      const view = new DataView(wavBuffer);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + pcmBytes.length, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, targetRate, true);
+      view.setUint32(28, targetRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, pcmBytes.length, true);
+      new Uint8Array(wavBuffer, 44).set(pcmBytes);
+
+      return new Uint8Array(wavBuffer);
+    }
+
+    // --- Core Orb Voice Loop (Clean WAV + Live Volume + Auto-Stop on Silence) ---
     function setOrbState(state, label) {
       micOrb.className = 'reactor-btn' + (state !== 'idle' ? ' ' + state : '');
       coreSphere.textContent = state === 'listening' ? '⏹️' : (state === 'thinking' ? '⚡' : (state === 'speaking' ? '🔊' : '🎙️'));
+      coreSphere.style.transform = '';
+      vuWrap.classList.toggle('active', state === 'listening');
+      if (state !== 'listening') vuFill.style.width = '4%';
       orbStatus.textContent = label;
     }
 
@@ -1622,11 +1689,11 @@ Save කරලා තියෙන Notes: ${noteSummary}
       unlockIOSAudio();
       if (!player.paused) {
         player.pause();
-        setOrbState('idle', 'SYSTEM READY // ඩයනාට කතා කරන්න ඔබන්න');
+        setOrbState('idle', 'TAP TO SPEAK // ඩයනාට කතා කරන්න ඔබන්න');
         return;
       }
       if (isRecording) {
-        stopRecording();
+        stopRecording(true);
       } else {
         await startRecording(false);
       }
@@ -1634,51 +1701,128 @@ Save කරලා තියෙන Notes: ${noteSummary}
 
     async function startRecording(isAuto = false) {
       if (!apiKey) { openSettings(); return; }
+      if (isRecording) return;
+
       try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const preferredMime = MediaRecorder.isTypeSupported('audio/mp4')
-          ? 'audio/mp4'
-          : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+        unlockIOSAudio();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Safari HTTPS හරහා විතරයි Mic වැඩ කරන්නේ');
+        }
 
-        mediaRecorder = preferredMime
-          ? new MediaRecorder(mediaStream, { mimeType: preferredMime })
-          : new MediaRecorder(mediaStream);
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
 
-        audioChunks = [];
-        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
-        mediaRecorder.onstop = () => {
-          const cleanMime = (mediaRecorder.mimeType || preferredMime || 'audio/mp4').split(';')[0];
-          const blob = new Blob(audioChunks, { type: cleanMime });
-          if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx || audioCtx.state === 'closed') {
+          audioCtx = new AudioCtx();
+        }
+        if (audioCtx.state === 'suspended') {
+          await audioCtx.resume();
+        }
 
-          const reader = new FileReader();
-          reader.onloadend = () => {
-            const base64 = reader.result.split(',')[1];
-            sendToDiana({ audioBase64: base64, audioMime: cleanMime });
-          };
-          reader.readAsDataURL(blob);
-        };
+        sourceNode = audioCtx.createMediaStreamSource(mediaStream);
+        processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+        muteGainNode = audioCtx.createGain();
+        muteGainNode.gain.value = 0;
 
-        mediaRecorder.start();
+        pcmChunks = [];
+        speechDetected = false;
+        silenceStartMs = 0;
+        recordStartMs = Date.now();
         isRecording = true;
         recordSeconds = 0;
-        setOrbState('listening', 'LISTENING (0s) // ඉවර වුණාම ඔබන්න');
+
+        processorNode.onaudioprocess = (e) => {
+          if (!isRecording) return;
+          const input = e.inputBuffer.getChannelData(0);
+          pcmChunks.push(new Float32Array(input));
+
+          // Calculate RMS level for live meter + auto-stop VAD
+          let sum = 0;
+          for (let i = 0; i < input.length; i++) sum += input[i] * input[i];
+          const rms = Math.sqrt(sum / input.length);
+          const levelPct = Math.min(100, Math.max(4, Math.round(rms * 420)));
+          vuFill.style.width = levelPct + '%';
+          coreSphere.style.transform = `scale(${(1 + Math.min(0.14, rms * 1.4)).toFixed(3)})`;
+
+          const elapsed = Date.now() - recordStartMs;
+          if (elapsed > 350) {
+            if (rms > 0.018) {
+              speechDetected = true;
+              silenceStartMs = 0;
+            } else if (autoStop && speechDetected) {
+              if (!silenceStartMs) silenceStartMs = Date.now();
+              if (Date.now() - silenceStartMs > 1350) {
+                stopRecording(true);
+                return;
+              }
+            }
+          }
+
+          if (elapsed > 25000) {
+            stopRecording(true);
+          }
+        };
+
+        sourceNode.connect(processorNode);
+        processorNode.connect(muteGainNode);
+        muteGainNode.connect(audioCtx.destination);
+
+        setOrbState('listening', autoStop ? 'LISTENING... // කතා කරන්න (ඉවර වුණාම auto යවයි)' : 'LISTENING (0s) // ඉවර වුණාම ඔබන්න');
         recordTimer = setInterval(() => {
           recordSeconds++;
-          orbStatus.textContent = `LISTENING (${recordSeconds}s) // ඉවර වුණාම ඔබන්න`;
+          if (!isRecording) return;
+          if (!speechDetected && recordSeconds >= 8 && autoStop) {
+            stopRecording(false);
+            setOrbState('idle', 'කටහඬක් ඇහුණේ නෑ — ආපහු ඔබලා කතා කරන්න');
+            return;
+          }
+          orbStatus.textContent = speechDetected
+            ? `HEARING YOU (${recordSeconds}s)...`
+            : `LISTENING (${recordSeconds}s) // කතා කරන්න`;
         }, 1000);
+
       } catch (err) {
-        setOrbState('idle', isAuto ? 'TAP ORB TO REPLY // උත්තර දෙන්න ඔබන්න' : 'MIC PERMISSION REQUIRED');
+        isRecording = false;
+        setOrbState('idle', isAuto ? 'TAP ORB TO REPLY // උත්තර දෙන්න ඔබන්න' : ('MIC ERROR: ' + err.message));
       }
     }
 
-    function stopRecording() {
+    function stopRecording(shouldSend = true) {
       if (!isRecording) return;
       isRecording = false;
       clearInterval(recordTimer);
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
+
+      const inputRate = audioCtx ? audioCtx.sampleRate : 48000;
+
+      try {
+        if (processorNode) { processorNode.disconnect(); processorNode.onaudioprocess = null; }
+        if (sourceNode) sourceNode.disconnect();
+        if (muteGainNode) muteGainNode.disconnect();
+      } catch {}
+
+      // Stop mic immediately so iPhone routes TTS back to loudspeaker
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
       }
+
+      if (!shouldSend || pcmChunks.length === 0) {
+        pcmChunks = [];
+        return;
+      }
+
+      const wavBytes = encodeFloat32ToWav16k(pcmChunks, inputRate);
+      pcmChunks = [];
+
+      if (wavBytes.length < 3500) {
+        setOrbState('idle', 'කෙටි වැඩියි — ආපහු ඔබලා කතා කරන්න');
+        return;
+      }
+
+      const base64Wav = uint8ToBase64(wavBytes);
+      sendToDiana({ audioBase64: base64Wav, audioMime: 'audio/wav' });
     }
 
     // --- Text Input ---
